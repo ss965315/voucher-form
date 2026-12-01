@@ -1116,6 +1116,7 @@ const GIFT_OPTIONS = {
   three: ["A. 煥膚光療", "B. 保濕潤澤導入", "C. 針劑（美白／護肝擇一）"],
   two990: ["A. 12倍素顏光療一堂（原價 3000）", "B. 全方位護膚一堂（原價 3500）"],
   hsinchu1990: ["A. 皮秒雷射 1 堂", "B. 肉毒 1 區", "C. 晶透水肌光深層潔淨養膚課程"],
+  hsinchu1990b: ["A. 水肌光深層潔淨養膚課程 一堂（原價 6000）", "B. 皮秒雷射（不限發數）一堂（原價 6000）", "C. 肉毒一區（原價 5000）"],
   gumumu: ["A. 煥膚光療 一堂（奈秒雷射，價值 3,500）", "B. 保濕修護 一堂（AMP術後專用修護課程，價值 3,200）"],
   skin990: ["A. 奈秒雷射 1 堂", "B. FA極緻臉部保養課程 1 堂"],
   taijing: ["A. 頂級晶透水肌光（價值 6,000）", "B. 煥膚光療（價值 3,500）"]
@@ -1127,6 +1128,7 @@ const STOCK_BATCHES = [
   {prefix:"MSF", a:20001, b:22000, label:"信富家大使專屬990好禮二選一", src:"voucher-xfj-990.jpg"},
   {prefix:"MSF", a:30001, b:32000, label:"婚展2026新券（信富家婚展發印）", src:"voucher-wedding-990.jpg"},
   {prefix:"MGA", a:13001, b:16000, label:"美加三選一券（發印3000張）", src:"voucher-mj-three.jpg"},
+  {prefix:"MGB", a:12763, b:13262, label:"美加新竹光明導客1990 好禮三選一", src:"voucher-hc-1990.jpg"},
 ];
 function stockBatch(text){
   const m=String(text||"").toUpperCase().replace(/\s+/g,"").match(/^([A-Z]+)0*(\d+)(?:[-~～－][A-Z]*0*(\d+))?/);
@@ -1162,6 +1164,7 @@ function giftOptions(content, name){
   // 百峯／小金井／一太衛浴：實際印的是 990 好禮二選一（12倍素顏光療／全方位護膚），限定向上分院
   if (/百峯|小金井|一太衛浴/.test(String(name||"")) && /990|二選一/.test(c) && !/三選一/.test(c)) return {title:"好禮二選一 $990，限定向上分院使用", items:GIFT_OPTIONS.two990};
   if (/990\s*[（(]\s*淨膚\s*[\/／]\s*護膚/.test(c)) return {title:"$990 淨膚／護膚二選一", items:GIFT_OPTIONS.skin990};
+  if (/導客1990/.test(String(name||"")) || /水肌光.*皮秒.*肉毒/.test(c)) return {title:"好禮三選一 $1990，僅限新竹竹北分院", items:GIFT_OPTIONS.hsinchu1990b};
   if (/1990特殊三選一/.test(c)) return {title:"1990特殊三選一，限新竹光明", items:GIFT_OPTIONS.hsinchu1990};
   if (/特殊/.test(c) || /A\s*[.．]/.test(c)) return null;          // 特殊券、或內容已列出項目
   if (/三選一/.test(c)) return {title:"好禮三選一", items:GIFT_OPTIONS.three};
