@@ -1172,25 +1172,38 @@ function giftOptions(content, name){
   if (/二選一/.test(c)) return {title:"好禮二選一 $990", items:GIFT_OPTIONS.two990};
   return null;
 }
-// 承辦人：把查到的一筆帶回表單修改（改完會自動更新同一段券號）
-function editRow(r){
-  if(!confirm("要修改「"+(r["券別名稱"]||r["券號範圍"])+"」嗎？\n\n目前表單上的內容會被這筆資料換掉"+(signed?"，已載入的簽核檔也會移除":"")+"。")) return;
-  if(signed){ signed=null; signedStore(null); }
+// 承辦人：直接在查詢結果裡小修改這一筆（不動申請書表單、不動已載入的簽核檔）
+function editRow(r, card){
   const g=k=>String(r[k]||"").trim();
-  const exp=g("有效期限").split("/").map(rocToIso).filter(Boolean);
-  const qty=g("張數").replace(/[^\d]/g,"");
-  const isDC=/康博|事業處/.test(g("表單")) || /康博/.test(g("申請品牌"));
-  if(isDC){
-    D=Object.assign(structuredClone(D_BLANK), {serial:g("券號範圍"), vName:g("券別名稱"), vContent:g("券別內容"), qty, expiry:exp[0]||"", pBonus:g("大使"), unit:g("申請單位"), subject:g("主旨")});
-    dSave(); location.hash="#dc"; showView(); dFill(); openHQSections("viewD");
-  } else {
-    S=Object.assign(M_NEW(), {vType:"custom", khSerial:g("券號範圍"), khName:g("券別名稱"), khContent:g("券別內容"), qty, deadlines:exp.length?exp:[""],
-      source:g("來源"), ambassador:g("大使"), subject:g("主旨")});
-    if(g("申請單位")) S.unit=g("申請單位"); if(g("申請品牌")) S.brand=g("申請品牌");
-    mSave(); location.hash="#meijia"; showView(); mFill(); openHQSections("viewM");
-  }
-  updateSignedUI();
-  toast("已帶入「"+(g("券別名稱")||g("券號範圍"))+"」，直接改要改的欄位，會自動更新（改券別名稱要按登記按鈕）");
+  const F=[["券別名稱","name"],["券別內容","content",1],["張數","qty"],["有效期限","expiry"],["來源","source"],["大使","ambassador"]];
+  const inputs={};
+  const rows=F.map(([label,key,multi])=>{
+    const el=multi ? h("textarea",{rows:"2"}) : h("input",{type:"text"});
+    el.value=g(label); inputs[key]=el;
+    return h("label",{class:"f"},label,el);
+  });
+  const msg=h("small",{class:"hint",style:"margin:0"},"券號範圍 "+g("券號範圍")+" 不能在這裡改；期限格式例如 2027.06.30。");
+  const save=h("button",{type:"button",class:"primary"},"儲存"), cancel=h("button",{type:"button"},"取消");
+  const editor=h("div",{style:"display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:10px"},
+    h("strong",null,"修改這筆"), ...rows, msg, h("div",{class:"row",style:"gap:8px"},save,cancel));
+  card.querySelector("[data-edit]")?.remove(); editor.setAttribute("data-edit","1"); card.append(editor);
+  inputs.name.focus();
+  cancel.onclick=()=>editor.remove();
+  save.onclick=async()=>{
+    const v=k=>inputs[k].value.trim();
+    const m=g("券號範圍").toUpperCase().match(/([A-Z]+)\s*0*(\d+)\s*[-~～－]\s*[A-Z]*\s*0*(\d+)/);
+    const count=m?Math.abs(+m[3]-+m[2])+1:0, qn=parseInt(v("qty").replace(/[^\d]/g,""),10);
+    if(qn && count && qn!==count && !confirm("券號範圍共 "+count+" 張，但張數寫 "+qn+" 張，確定要這樣存嗎？")) return;
+    save.disabled=true; save.textContent="儲存中…";
+    try{
+      await callScript({action:"register", serial:g("券號範圍"), name:v("name"), content:v("content"),
+        qty:v("qty") && !/張$/.test(v("qty")) ? v("qty")+"張" : v("qty"), expiry:v("expiry"), source:v("source"), ambassador:ambFmt(v("ambassador")),
+        unit:g("申請單位"), brand:g("申請品牌"), subject:g("主旨"), form:g("表單")||"承辦人修改"});
+      toast("已更新「"+(v("name")||g("券號範圍"))+"」，門店查詢馬上就是新的");
+      const q=$("sq").value.trim()||g("券號範圍").split("-")[0];
+      const j=await callScript({action:"search", q}); renderSearch(j.results||[], q);
+    }catch(e){ save.disabled=false; save.textContent="儲存"; msg.textContent="儲存失敗："+(e?.message||e?.code||"請再試一次"); }
+  };
 }
 function renderSearch(results, q){
   const box=$("sqOut"); box.replaceChildren();
@@ -1231,8 +1244,9 @@ function renderSearch(results, q){
     const extra=h("div",{style:"display:flex;flex-direction:column;gap:6px"},
       sqField("券別內容", r["券別內容"]), giftBox, imgBox);
     let editBtn=null;
-    if(HQ){ editBtn=h("button",{type:"button",style:"align-self:flex-start"},"修改這筆"); editBtn.onclick=()=>editRow(r); }
-    box.append(h("article",{class:"card",style:"background:var(--field)"}, head, grid, extra, editBtn));
+    const card=h("article",{class:"card",style:"background:var(--field)"}, head, grid, extra);
+    if(HQ){ editBtn=h("button",{type:"button",style:"align-self:flex-start"},"修改這筆"); editBtn.onclick=()=>editRow(r, card); card.append(editBtn); }
+    box.append(card);
   });
   // 還沒上傳的券樣圖就整塊不顯示
   box.querySelectorAll("figure[data-vimg] img").forEach(img=>{
