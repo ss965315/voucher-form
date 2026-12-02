@@ -1243,6 +1243,25 @@ async function registerCurrent(form, quiet){
     if(!quiet) loadMsg("券別名稱和內容不一致","券別名稱寫「"+kn+"」，券別內容卻寫「"+kc+"」。請先改成一致再登記，避免門店查到錯的內容。");
     return false;
   }
+  // 防呆：張數和券號範圍對不上、或這段券號已經登記成別的券，不自動覆蓋
+  const ranges=[...String(p.serial).toUpperCase().matchAll(/([A-Z]+)\s*0*(\d+)\s*[-~～－]\s*[A-Z]*\s*0*(\d+)/g)].map(m=>({pre:m[1],a:+m[2],b:+m[3]}));
+  const count=ranges.reduce((n,r)=>n+Math.abs(r.b-r.a)+1,0);
+  const qn=parseInt(String(p.qty||"").replace(/[^\d]/g,""),10);
+  if(qn && count && qn!==count){
+    const msg="券別序號共 "+count+" 張，但數量寫 "+qn+" 張，請確認券號有沒有打錯。";
+    if(quiet) return "qty:"+msg;
+    if(!confirm(msg+"\n\n確定還是要登記嗎？")) return false;
+  }
+  const norm=s=>noApply(String(s||"")).replace(/\s+/g,"");
+  for(const r of ranges){
+    let hit=null;
+    try{ const j=await callScript({action:"search", q:r.pre+r.a}); hit=(j.results||[]).find(x=>norm(x["券別名稱"]) && norm(x["券別名稱"])!==norm(p.name)); }catch(e){}
+    if(hit){
+      const msg="券號 "+r.pre+r.a+" 已經登記成「"+hit["券別名稱"]+"」（"+hit["券號範圍"]+"），跟這次的「"+p.name+"」不同。";
+      if(quiet) return "conflict:"+msg;
+      if(!confirm(msg+"\n\n確定要用這次的內容覆蓋嗎？")) return false;
+    }
+  }
   const j=await callScript(p);
   toast("已登記 "+j.count+" 段券號，可在「查詢券號」查到");
   return true;
@@ -1262,7 +1281,8 @@ function scheduleAutoRegister(form){
     try{
       const ok = await registerCurrent(form, true);
       const t = new Date(); const hm = String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
-      st.textContent = ok ? "✓ "+hm+" 已自動登記，門店可以在「查詢券號」查到" : "未自動登記：請確認券別名稱和內容的「二選一／三選一」一致";
+      st.textContent = typeof ok==="string" ? "未自動登記："+ok.replace(/^\w+:/,"")+"確定沒錯的話，請按上面的登記按鈕。"
+        : ok ? "✓ "+hm+" 已自動登記，門店可以在「查詢券號」查到" : "未自動登記：請確認券別名稱和內容的「二選一／三選一」一致";
     }catch(e){ st.textContent = "自動登記失敗："+(e?.message||e?.code||"請按上面的按鈕再試一次"); }
   }, 1500);
 }
