@@ -1149,6 +1149,9 @@ function voucherImage(r){
   // 大團露／露營車：MGB12761 是皮秒雷射，MGB12762 是晶透水肌光
   if (/^MGB12761\b/.test(serial) || (/露營|大團露/.test(t) && /皮秒/.test(t))) return {src:"voucher-camp-pico.jpg", alt:"美加醫美 皮秒雷射 客製券樣"};
   if (/露營|大團露/.test(t) || /^MGB12762/.test(serial)) return {src:"voucher-camp.jpg", alt:"美加醫美 頂級晶透水肌光 客製券樣"};
+  // 康博診所券（DCF 好友分享券、DEE 三項好禮）：要放在高爾夫規則前面，林口東華高爾夫球俱樂部用的是康博三項好禮券
+  if (/好友分享券|全方位寶肝課程/.test(t) || /^DCF/.test(serial)) return {src:"voucher-kb-share.jpg", alt:"康博診所 好友分享券（全方位寶肝課程1堂）券樣"};
+  if (/寶肝活力點滴/.test(t) && /血管風險|老化指數/.test(t) || /^DEE/.test(serial)) return {src:"voucher-kb-three.jpg", alt:"康博診所 三項好禮（價值4,500）券樣"};
   // 高爾夫球展場券（MSF32001-33000）是另外印的券，跟婚展馬戲團券不同；還沒有券樣圖
   if (/高爾夫/.test(t)) return null;
   if (/谷慕/.test(t)) return {src:"voucher-gumumu.jpg", alt:"谷慕慕×美加醫美 好禮二選一 券樣"};
