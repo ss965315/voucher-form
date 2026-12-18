@@ -1138,11 +1138,22 @@ function stockBatch(text){
   const s=+m[2], e=m[3]?+m[3]:s;
   return STOCK_BATCHES.find(b=>b.prefix===m[1] && s>=b.a && Math.max(s,e)<=b.b) || null;
 }
+// 依券號開頭決定券樣（整個開頭都是同一款券）
+const PREFIX_DESIGNS = {
+  DCF: {label:"康博診所 好友分享券（全方位寶肝課程1堂）", src:"voucher-kb-share.jpg"},
+  DEE: {label:"康博診所 三項好禮（寶肝活力點滴／身體老化指數／高階血管風險）", src:"voucher-kb-three.jpg"},
+};
+function prefixDesign(text){
+  const m=String(text||"").toUpperCase().replace(/\s+/g,"").match(/^([A-Z]+)\d/);
+  return m && PREFIX_DESIGNS[m[1]] ? {prefix:m[1], ...PREFIX_DESIGNS[m[1]]} : null;
+}
 function voucherImage(r){
   const t = [r["券別名稱"], r["券別內容"], r["券號範圍"]].map(x=>String(x||"")).join(" ");
   const serial = String(r["券號範圍"]||"").toUpperCase();
   const sb = stockBatch(serial);
   if (sb) return sb.src ? {src:sb.src, alt:sb.label+" 券樣"} : null;
+  const pd = prefixDesign(serial);
+  if (pd) return {src:pd.src, alt:pd.label+" 券樣"};
   if (/增肌動磁波/.test(t)) return {src:"voucher-fbt-muscle.jpg", alt:"法布甜中秋刮刮樂 增肌動磁波 券樣"};
   if (/代謝循環艙/.test(t)) return {src:"voucher-fbt-cabin.jpg", alt:"法布甜中秋刮刮樂 代謝循環艙 券樣"};
   if (/商周|CEO/.test(t)) return {src:"voucher-ceo.jpg", alt:"美加醫美 商周CEO班企業參訪 券樣"};
@@ -1150,8 +1161,8 @@ function voucherImage(r){
   if (/^MGB12761\b/.test(serial) || (/露營|大團露/.test(t) && /皮秒/.test(t))) return {src:"voucher-camp-pico.jpg", alt:"美加醫美 皮秒雷射 客製券樣"};
   if (/露營|大團露/.test(t) || /^MGB12762/.test(serial)) return {src:"voucher-camp.jpg", alt:"美加醫美 頂級晶透水肌光 客製券樣"};
   // 康博診所券（DCF 好友分享券、DEE 三項好禮）：要放在高爾夫規則前面，林口東華高爾夫球俱樂部用的是康博三項好禮券
-  if (/好友分享券|全方位寶肝課程/.test(t) || /^DCF/.test(serial)) return {src:"voucher-kb-share.jpg", alt:"康博診所 好友分享券（全方位寶肝課程1堂）券樣"};
-  if (/寶肝活力點滴/.test(t) && /血管風險|老化指數/.test(t) || /^DEE/.test(serial)) return {src:"voucher-kb-three.jpg", alt:"康博診所 三項好禮（價值4,500）券樣"};
+  if (/好友分享券|全方位寶肝課程/.test(t)) return {src:"voucher-kb-share.jpg", alt:"康博診所 好友分享券（全方位寶肝課程1堂）券樣"};
+  if (/寶肝活力點滴/.test(t) && /血管風險|老化指數/.test(t)) return {src:"voucher-kb-three.jpg", alt:"康博診所 三項好禮（價值4,500）券樣"};
   // 高爾夫球展場券（MSF32001-33000）是另外印的券，跟婚展馬戲團券不同；還沒有券樣圖
   if (/高爾夫/.test(t)) return null;
   if (/谷慕/.test(t)) return {src:"voucher-gumumu.jpg", alt:"谷慕慕×美加醫美 好禮二選一 券樣"};
@@ -1213,6 +1224,17 @@ function renderSearch(results, q){
   const box=$("sqOut"); box.replaceChildren();
   if(!results.length){
     const sb=stockBatch(q);
+    const pd=sb?null:prefixDesign(q);
+    if(pd){
+      $("sqMsg").textContent="「"+q+"」還沒登記到資料庫（不知道是哪個活動、期限），但 "+pd.prefix+" 開頭的券都是這一款：";
+      box.append(h("article",{class:"card",style:"background:var(--field)"},
+        h("strong",{style:"font-size:16px"}, pd.label),
+        h("figure",{style:"margin:0;display:flex;flex-direction:column;gap:4px"},
+          h("span",{class:"lbl"},"券樣（正面）"),
+          h("a",{href:pd.src,target:"_blank",rel:"noopener"},
+            h("img",{src:pd.src,alt:pd.label+" 券樣",loading:"lazy",style:"display:block;max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--line)"})))));
+      return;
+    }
     if(!sb){ $("sqMsg").textContent="找不到「"+q+"」。可能是這批券還沒登記到資料庫。"; return; }
     $("sqMsg").textContent="「"+q+"」還沒登記到資料庫（不知道是哪個活動、期限），但它在常用券的印製區間內：";
     box.append(h("article",{class:"card",style:"background:var(--field)"},
