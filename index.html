@@ -2281,7 +2281,8 @@ const getLS=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(
 const newRid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function saveRecent(f=view(), dl=false){
   const r=RECENT[f]; if(!r) return;
-  const live=r[1](); if(!live.rid) live.rid=newRid();
+  const live=r[1](), same=d=>JSON.stringify(Object.entries(d).filter(([k])=>k!=="rid").sort());
+  if(!live.rid){ live.rid=getLS("recent-forms",[]).find(x=>x.f===f&&same(x.data)===same(live))?.data.rid||newRid(); store({meijia:"voucher-draft",memo:"memo-draft",stamp:"stamp-draft"}[f],live); }   // 編號要存回草稿，重新打開才認得是同一張
   const data=structuredClone(live), all=getLS("recent-forms",[]), was=all.find(x=>x.data.rid===data.rid), title=String(r[2](data)||"未命名").replace(/_申請開卷$/,"");
   const item={f,title,at:dl?iso(new Date()):was?was.at:[data.date||"9",iso(new Date())].sort()[0],dl:dl||(was?was.dl:false),data};
   store("recent-forms",was&&!dl?all.map(x=>x===was?item:x):[item,...all.filter(x=>x!==was)].slice(0,50)); drawRecent();
