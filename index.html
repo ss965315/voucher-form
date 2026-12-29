@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>貴賓券申請小幫手</title>
+<link rel="icon" type="image/png" href="logo-megaia-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap">
 <style>
@@ -16,7 +17,7 @@
   --ui:"Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif;
   --doc:"DFKai-SB","BiauKai","標楷體","Noto Serif TC",serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media not all{:root:not([data-theme="light"]){
   --bg:#151922; --panel:#1e2330; --ink:#e6e9f0; --muted:#9aa3b5; --line:#343b4c;
   --field:#262c3a; --seal:#e0564b; --seal-soft:#3a2222; --ok:#4cc38a; --line-soft:#1b3326; color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -138,115 +139,300 @@ table.inbox tr.done td{opacity:.55}
 .dc .fine{font-size:11px;margin-top:6px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}
 .modal .card{max-width:420px;width:100%}
+/* ===== 美加版面：酒紅側欄、白色填寫區、右邊桌面放申請書 ===== */
+:root{--bg:#fff;--panel:#fff;--desk:#ebe7e9;--ink:#261a1d;--muted:#705f64;--line:#e4dcdf;--field:#fff;--seal:#d6303a;--seal-soft:#fdf0f1;--band:#d6303a;--rail:#fff;--rail2:#f7f2f3}
+@media not all{:root:not([data-theme="light"]){--bg:#1b1517;--panel:#241c1f;--desk:#120e0f;--ink:#f3eaec;--muted:#b9a8ad;--line:#44363b;--field:#241c1f;--seal:#ff8790;--seal-soft:#41222a;--band:#c42a35;--rail:#241c1f;--rail2:#33272b}}
+:root[data-theme="dark"]{--bg:#1b1517;--panel:#241c1f;--desk:#120e0f;--ink:#f3eaec;--muted:#b9a8ad;--line:#44363b;--field:#241c1f;--seal:#ff8790;--seal-soft:#41222a;--band:#c42a35;--rail:#241c1f;--rail2:#33272b}
+body{padding-left:208px;font-size:16px}
+.side{position:fixed;inset:0 auto 0 0;width:208px;background:var(--rail);color:#fff;padding:28px 14px 20px;display:flex;flex-direction:column;gap:30px;z-index:6;overflow-y:auto}
+.side .brand{flex-direction:column;align-items:flex-start;gap:10px;text-decoration:none;color:#fff;padding:0 10px}
+.brand .logo{width:150px;height:auto;display:block}
+.brand h1{font-size:14px;font-weight:400;color:#f3d5d9;margin:0}
+.tabs{flex-direction:column;gap:4px;margin:0;padding:0;background:none;border:0;border-radius:0}
+.tabs a{display:flex;align-items:center;gap:11px;color:#f8e4e6;padding:12px 10px;border-radius:8px;font-size:15px;font-weight:400}
+.tabs a:hover{background:var(--rail2)}
+.tabs a[aria-current="page"]{background:#fff;color:#5b0e1b;font-weight:700;box-shadow:none}
+.tabs a:focus-visible,.side button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tabs svg,.pick svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#loadSignedBtn{background:none;border:1px solid #c98a93;color:#fff;padding:10px;font-size:14px}
+#loadSignedBtn:hover{background:var(--rail2)}
+.sidefoot{margin:auto 0 0;padding:0 10px;font-size:12px;color:#e3b9bf;line-height:1.8}
+.bar{position:fixed;top:auto;bottom:24px;left:208px;right:0;background:none;border:0;padding:0 20px;pointer-events:none;z-index:15}
+.bar-in{justify-content:center}.crumbs,#pdfBtn{display:none}
+.toast{background:#261a1d;color:#fff;font-size:15px;padding:11px 20px;border-radius:10px}.toast:empty{display:none}.toast.err{background:var(--band);color:#fff}
+main{max-width:none;margin:0;padding:44px 44px 72px}
+.card h2{font-size:20px;color:var(--ink);letter-spacing:0}.card h2 b{display:none}
+button.primary{background:var(--band);border-color:var(--band)}
+
+/* 首頁 */
+main.home{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;max-width:1180px;align-items:stretch}
+.start{background:var(--band);color:#fff;border-radius:18px;padding:44px 40px 36px}
+.start h2{font-size:34px;line-height:1.35;margin:0 0 26px;font-weight:700}
+.go{display:flex;gap:10px}
+.start .go input{background:#fff;color:#261a1d;border:0;border-radius:12px;padding:16px 18px;font-size:18px;flex:1}
+.start .go button{background:#261a1d;border:0;color:#fff;border-radius:12px;padding:0 28px;font-size:18px;font-weight:700;white-space:nowrap}
+.start .go button:hover{background:#000}
+.start input:focus-visible,.start button:focus-visible,.start a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.start p{margin:20px 0 0;font-size:15px;color:#fff}
+.start a{color:#fff;display:inline-block;margin-top:14px;font-size:15px;overflow-wrap:anywhere}
+.find{border:1px solid var(--line);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.find h2{margin:0;font-size:22px}.find p{margin:0;color:var(--muted);font-size:15px}
+.find .go{margin-top:auto}.find input{padding:12px 14px;border-radius:10px;font-size:16px}.find button{border-radius:10px;white-space:nowrap}
+.picks{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.pick{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;color:var(--ink)}
+.pick svg{width:30px;height:30px;color:var(--seal);grid-row:1/3}
+.pick strong{font-size:18px}.pick span{color:var(--muted);font-size:14px;grid-column:2}
+.pick:hover{border-color:var(--seal);background:var(--seal-soft)}
+#recent{grid-column:1/-1;margin-top:12px}#recent h3{font-size:18px;margin:0 0 4px}
+.recent{list-style:none;margin:0;padding:0}
+.recent li{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.recent div{flex:1;min-width:0}.recent strong{display:block;font-size:16px;font-weight:500;overflow-wrap:anywhere}.recent small{color:var(--muted);font-size:14px}
+.recent button{flex:none}.home>.hint{grid-column:1/-1;font-size:13px}
+
+/* 填寫區＋桌面 */
+main.wiz{display:grid;grid-template-columns:minmax(400px,1fr) minmax(0,700px);gap:0;padding:0;align-items:start}
+.wiz .col{gap:0;padding:44px 40px 80px;max-width:760px;width:100%;margin:0 auto}
+.wiz .paperwrap{position:sticky;top:0;height:100vh;overflow:auto;background:var(--desk);padding:0 26px 40px}
+.wiz .paper{box-shadow:0 2px 4px #26101418,0 14px 34px #26101420;border-radius:2px;min-width:0}
+.sendcheck{position:sticky;top:0;z-index:3;background:var(--desk);padding:20px 0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}
+.sendcheck h2,.sendcheck .hint{display:none}
+.sendcheck .primary,.done{padding:13px 28px;font-size:17px;font-weight:700;border-radius:12px}
+.sendcheck .miss{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:15px}
+.sendcheck .miss button{padding:3px 0;background:none;border:0;border-radius:0;border-bottom:2px solid var(--seal);color:var(--seal);font-weight:700}
+.sendcheck .good{margin:0;color:var(--ok);font-weight:700}
+.done{display:none;margin-top:28px;width:100%}
+.wiz .hd{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.wiz .hd h2{margin:0;font-size:24px;margin-right:auto;white-space:nowrap}.wiz .hd button,.wiz .hd span{white-space:nowrap}#exTag{padding:2px 9px}
+
+/* 一句話 */
+.sentence{font-size:25px;line-height:2.25;font-weight:500;margin:0 0 6px}
+.sentence .seg{margin-right:.1em}
+.sentence input,.sentence select{display:inline-block;width:auto;font:inherit;font-weight:700;line-height:1.4;color:var(--seal);background:var(--seal-soft);border:0;border-bottom:2px solid var(--seal);border-radius:8px 8px 0 0;padding:4px 10px;margin:0 3px;min-height:0;max-width:100%;vertical-align:baseline;field-sizing:content}
+.sentence #act{min-width:9.5em}.sentence #applicant{min-width:5em}.sentence #qty{min-width:4.2em;text-align:center}
+.sentence input::placeholder{color:var(--seal);opacity:.62;font-weight:400}
+.sentence input:focus,.sentence select:focus{outline:2px solid var(--seal);outline-offset:1px}
+.sentence .need{border-bottom-style:dashed}
+.sentence option{color:#261a1d;background:#fff}
+#qty::-webkit-inner-spin-button{appearance:none}
+.sentence #deadlines,.sentence .dl{display:inline}
+.sentence .dl button,.quiet{background:none;border:0;color:var(--muted);padding:4px 6px;font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.sentence .quiet{vertical-align:middle}.quiet:hover,.sentence .dl button:hover{color:var(--seal)}
+#vCustom{margin:4px 0 10px}#vTypeHint{font-size:14px;margin-bottom:24px}
+
+/* 可展開的設定列 */
+details.opt{border-top:1px solid var(--line)}details.opt:last-of-type{border-bottom:1px solid var(--line)}
+details.opt>summary,.wiz details.card>summary{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding:17px 0;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:0}
+details.opt>summary::-webkit-details-marker,.wiz details.card>summary::-webkit-details-marker{display:none}
+details.opt>summary span{font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.opt>summary::after,.wiz details.card>summary::after{content:"修改";color:var(--seal);font-size:15px;font-weight:500}
+details.opt[open]>summary::after,.wiz details.card[open]>summary::after{content:"收起"}
+details.opt.aiCard>summary::after{content:"打開"}details.opt.aiCard[open]>summary::after{content:"收起"}
+details.opt>summary:hover::after{text-decoration:underline}
+details.opt .in{display:flex;flex-direction:column;gap:18px;padding:6px 0 26px}
+.wiz details.card>summary{grid-template-columns:minmax(0,1fr) auto}
+.wiz .card{border:0;border-radius:0;background:none;padding:0 0 30px;gap:20px}
+.wiz .card+.card{border-top:1px solid var(--line);padding-top:26px}
+.wiz details.card{padding:0;border-top:1px solid var(--line)}.wiz details.card+details.card{padding-top:0}
+.wiz details.card:not([open]){display:block}.wiz details.card[open]{padding-bottom:24px}
+.wiz .paperwrap{scrollbar-width:thin}
+.wiz .paper{min-width:640px}.wiz .paper.capturing{width:700px;min-width:700px;max-width:none}
+@media (min-width:1241px) and (max-width:1400px){.wiz .paperwrap{padding:0 10px 30px}.wiz .col{padding-left:26px;padding-right:22px}.sentence{font-size:22px}}
+.wiz section.ai{background:var(--seal-soft);border-radius:14px;padding:22px;gap:12px;margin-bottom:28px}
+.wiz section.ai+.card{border-top:0;padding-top:0}
+.fld,.wiz label.f{display:flex;flex-direction:column;gap:8px}
+.wiz label.f,.wiz .lbl{font-size:15px;color:var(--ink);font-weight:500}
+.wiz .hint{font-size:14px}
+.wiz .grid2{gap:16px}
+.wiz .in input:not([type=radio],[type=checkbox]),.wiz .in textarea,.wiz .in select,.wiz .card input:not([type=radio],[type=checkbox]),.wiz .card textarea,.wiz .card select,#vCustom{padding:11px 13px;border-radius:10px;font-size:16px;font-weight:400;border-color:#cbbfc3}
+.wiz .checks{gap:8px}
+.wiz .checks label{position:relative;border:1px solid #cbbfc3;border-radius:10px;padding:9px 15px;background:var(--field);font-size:15px;line-height:1.4;cursor:pointer}
+.wiz .checks label:hover{border-color:var(--seal)}
+.wiz .checks label:has(input:checked){background:var(--band);border-color:var(--band);color:#fff}
+.wiz .checks label:has(input:focus-visible){outline:2px solid var(--seal);outline-offset:2px}
+.wiz .checks label input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.fld:has(#stOther:not(:checked)) #styleOther{display:none}
+.req{color:var(--seal);font-weight:700}
+
+@media (max-width:1240px){main.wiz{grid-template-columns:minmax(0,1fr)}.wiz .paperwrap{position:static;height:auto;overflow-x:auto}.wiz .paper{min-width:640px}.sendcheck{position:static}.wiz .col{padding-bottom:36px}.done{display:block}.sendcheck .primary{display:none}main.home{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){#exTag{display:none}}
+@media (max-width:820px){
+  body{padding-left:0;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .side{position:static;width:auto;padding:max(12px,env(safe-area-inset-top,0px)) 16px 12px;gap:8px;overflow:visible}
+  .side .brand{flex-direction:row;align-items:center;gap:12px;padding:0}.brand .logo{width:116px}
+  .sidefoot{display:none}
+  .tabs{position:fixed;inset:auto 0 0;z-index:12;flex-direction:row;gap:0;background:var(--rail);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabs a{flex:1;flex-direction:column;gap:3px;padding:6px 0;font-size:11.5px;white-space:nowrap;min-width:0}
+  .bar{left:0;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  main{padding:24px 16px 40px}main.home{gap:14px}
+  .start{padding:28px 20px 24px;border-radius:14px}.start h2{font-size:26px;margin-bottom:18px}.start .go{flex-direction:column}.start .go button{padding:14px}
+  .find{padding:22px 20px;border-radius:14px}.picks{gap:12px}.pick{padding:16px 18px;border-radius:14px}
+  .wiz .col{padding:26px 18px 30px}.wiz .paperwrap{padding:0 14px 24px}
+  .sentence{font-size:21px;line-height:2.3}
+  details.opt>summary{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}details.opt>summary span{grid-row:2;grid-column:1/-1;font-size:14px}
+}
+/* 簽呈、用印申請單 */
+.memo .box{background:#fff}.memo .big{min-height:330px}.memo .mid{min-height:58px}
+.memo .signs{row-gap:34px;margin-top:22px;min-height:96px}
+.stampf h3{font-size:30px;letter-spacing:.06em}
+.stampf .sdate{text-align:right;font-size:18px;margin:0 0 8px}
+.stampf td{font-size:18px;padding:8px 10px;white-space:pre-wrap}
+.stampf td.c{text-align:center;padding:8px 2px;letter-spacing:-.04em}
+.stampf .opt{display:flex;flex-wrap:wrap;gap:12px 14px;letter-spacing:-.04em}
+.stampf .notes{margin-top:12px;font-size:15px}.stampf .notes p{margin:2px 0;padding-left:2em;text-indent:-2em}
+.stampf td{font-size:16px}
+/* ===== 一次一題 ===== */
+.sendcheck,.wiz .done,.wiz>.col>.hd{display:none!important}
+main.wiz.asking{grid-template-columns:minmax(0,1fr)}
+main.wiz.asking .paperwrap,main.wiz.asking .adv,main.wiz.asking .col>details.card{display:none}
+main.wiz.asking .col{max-width:820px;min-height:100vh;padding-top:9vh}
+.wiz:not(.asking) .paperwrap{padding:26px 18px 40px}
+.q .prog{height:6px;border-radius:3px;background:var(--line);margin-bottom:14px;overflow:hidden}.q .prog i{display:block;height:100%;background:var(--band);border-radius:3px;transition:width .25s}
+.q .no{font-size:15px;color:var(--muted);margin:0 0 26px}
+.q h2{font-size:34px;line-height:1.35;margin:0 0 10px;font-weight:700}
+.q .sub{font-size:17px;color:var(--muted);margin:0 0 26px}
+.q .big{font-size:21px;padding:18px 20px;border-radius:14px;border:2px solid #cbbfc3;width:100%;background:var(--field)}
+.q textarea.big{min-height:120px;line-height:1.6}
+.q .big:focus{outline:none;border-color:var(--seal)}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.q .opts.pics{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.q .opts button{font-size:19px;font-weight:700;padding:20px 14px;border-radius:14px;border:2px solid #d8cdd1;background:var(--panel);text-align:center;line-height:1.4}
+.q .opts button small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:3px}
+.q .opts button img{display:block;width:100%;height:112px;object-fit:contain;margin-bottom:12px}
+.q .opts button:hover{border-color:var(--seal);background:var(--seal-soft)}
+.q .opts button[aria-pressed="true"]{border-color:var(--seal);background:var(--seal-soft);color:var(--seal)}
+.q .found{margin:16px 0 0}.q .found button{text-align:left;padding:16px 18px}.q .found .more{grid-column:1/-1;margin:4px 0 0;color:var(--muted);font-size:16px}
+.q .nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.q .nav .primary{font-size:19px;font-weight:700;padding:16px 40px;border-radius:14px}
+.q .nav .alt{font-size:17px;padding:16px 24px;border-radius:14px;border:2px solid var(--seal);color:var(--seal);font-weight:700;background:none}
+.q .nav .quiet{font-size:16px;margin-left:auto}
+.q .err{color:var(--seal);font-size:16px;margin:12px 0 0;font-weight:500}
+.q .aiout{font-size:16px;margin:14px 0 0}
+.fin h2{font-size:30px;margin:0 0 6px;line-height:1.35}
+.fin>p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.fin .dlbig{width:100%;font-size:22px;font-weight:700;padding:20px;border-radius:14px;margin-bottom:24px}
+.fin .note{background:var(--seal-soft);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink);white-space:pre-wrap}
+.fin ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fin li button{width:100%;display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 2px;font-size:17px}
+.fin li button span{color:var(--muted)}.fin li button b{font-weight:500;overflow-wrap:anywhere;white-space:pre-line}.fin li button i{font-style:normal;color:var(--seal);font-size:15px}
+.fin li button:hover{background:var(--seal-soft)}.fin li .miss b{color:var(--seal);font-weight:700}
+.fin .again{margin-top:18px}
+.adv{margin-top:26px}.adv>summary{cursor:pointer;color:var(--muted);font-size:15px;padding:8px 0}
+.adv .card:first-of-type{padding-top:14px}
+@media (max-width:820px){main.wiz.asking .col{padding-top:26px;min-height:0}.q h2{font-size:26px}.q .sub{font-size:16px;margin-bottom:18px}.q .big{font-size:18px}.q .opts{grid-template-columns:1fr 1fr;gap:10px}.q .opts.pics{grid-template-columns:1fr}.q .opts button{padding:16px 8px;font-size:17px}.q .nav .primary,.q .nav .alt{flex:1;padding:16px 12px}.q .nav .quiet{margin:0 auto}}
+/* ===== 白色側欄 ===== */
+.side{color:var(--ink);border-right:1px solid var(--line)}
+.side .brand{color:var(--ink)}.brand h1,.sidefoot{color:var(--muted)}
+.tabs a{color:var(--ink)}
+.tabs a[aria-current="page"],.tabs a[aria-current="page"]:hover{background:var(--seal-soft);color:var(--seal)}
+.tabs a:focus-visible,.side button:focus-visible{outline-color:var(--seal)}
+#loadSignedBtn{border-color:var(--seal);color:var(--seal)}
+@media (max-width:820px){.side{border-right:0;border-bottom:1px solid var(--line)}.tabs{border-top:1px solid var(--line)}}
+/* ===== 固定亮色 ===== */
+:root{color-scheme:light}
+.start{background:var(--seal-soft);color:var(--ink)}
+.start p{color:var(--muted)}.start a{color:var(--seal)}
+.start .go input{border:2px solid #f0c9cd}
+.start .go input:focus{border-color:var(--seal)}
+.start .go button{background:var(--band)}.start .go button:hover{background:#b9252f}
+.start input:focus-visible,.start button:focus-visible,.start a:focus-visible{outline-color:#f0a3a9}
+.wiz .paperwrap{background:#f5f1f2}
+.q .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.q .pair span{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
+.q .rules{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}.q .rules strong{font-size:17px}.q .rules p{white-space:pre-line;font-size:16px;line-height:1.8;margin:8px 0}.q .rules small{color:var(--muted);font-size:14px}
+@media (max-width:820px){.q .pair{grid-template-columns:1fr}}
+.q .pair.stack{grid-template-columns:1fr;gap:26px}.q .pair .opts{margin-bottom:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.q .pair .opts button{padding:16px 10px}
+.q .opts[hidden]{display:none}
 </style>
 </head>
 <body>
 
+<aside class="side">
+  <a class="brand" href="#home"><img class="logo" src="logo-megaia.png" alt="美加醫美 MEGAIA"><h1>貴賓券申請小幫手</h1></a>
+  <nav class="tabs" aria-label="功能選單">
+    <a href="#home" id="tabH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>首頁</a>
+    <a href="#meijia" id="tabM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>貴賓券申請書</a>
+    <a href="#dc" id="tabD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM12 8v8M8 12h8"/></svg>康博 事業處簽呈</a>
+    <a href="#memo" id="tabG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l1-5L16 5l4 4L10 19zM14 7l4 4"/></svg>簽呈</a>
+    <a href="#stamp" id="tabU"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v4l-1.5 5H18v4H6v-4h4.500L9 8zM5 21h14"/></svg>用印申請單</a>
+    <a href="#search" id="tabS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>查詢券號</a>
+  </nav>
+  <p class="sidefoot">內部作業工具<br>送出前請再核對一次內容</p>
+</aside>
 <div class="bar">
   <div class="bar-in">
-    <div class="brand"><div class="stamp">券</div><h1>貴賓券申請小幫手</h1></div>
-    <nav class="tabs" aria-label="選擇表單">
-      <a href="#meijia" id="tabM">美加 貴賓券申請書</a>
-      <a href="#dc" id="tabD">康博 事業處簽呈</a>
-      <a href="#search" id="tabS">查詢券號</a>
-    </nav>
+    <div class="crumbs"><a href="#home">首頁</a><span id="crumbSep">/</span><b id="crumb"></b></div>
     <span id="toast" class="toast" role="status"></span>
     <span class="formActions row">
       <button id="copyBtn" type="button" hidden>複製簽呈文字</button>
       <button id="dlBtn" type="button" hidden>下載 Word 檔</button>
       <input type="file" id="signedPdf" accept="application/pdf,.pdf" hidden>
-      <button id="loadSignedBtn" type="button" title="主管簽完的 PDF 載回來，補填凱惠設定和 LINE 通知">承辦人：載入已簽 PDF</button>
+      <button id="loadSignedBtn" type="button" title="主管簽完的 PDF 載回來，補填凱惠設定和 LINE 通知">載入已簽 PDF</button>
       <button id="pdfBtn" class="primary" type="button">下載 PDF</button>
       <button id="submitBtn" class="primary" type="button" hidden>送出給承辦人</button>
     </span>
   </div>
 </div>
 
-<!-- ================= 美加 ================= -->
-<main id="viewM">
+<!-- ================= 首頁 ================= -->
+<main id="viewH" class="home" hidden>
+  <section class="start">
+    <h2>這次要為哪個活動<br>申請貴賓券？</h2>
+    <form id="homeForm" class="go"><input id="homeAct" type="text" aria-label="活動名稱" placeholder="活動名稱，例：美加X高爾夫嘉年華" autocomplete="off"><button type="submit">開始填</button></form>
+    <a href="#meijia" id="homeDraft" hidden></a>
+    <p>填好下載 PDF，給主管簽名，再傳給承辦人就完成了。</p>
+  </section>
+  <section class="find">
+    <h2>查券號</h2>
+    <p>看它是哪個活動、期限到何時、券長什麼樣子。</p>
+    <form id="homeFind" class="go"><input id="homeSq" type="text" aria-label="券號或活動名稱" placeholder="例：MGA13530" autocomplete="off"><button class="primary" type="submit">查詢</button></form>
+  </section>
+  <nav class="picks" aria-label="其他表單">
+    <a class="pick" href="#memo"><strong>簽呈</strong><span>總部、事業處都可以</span></a>
+    <a class="pick" href="#stamp"><strong>用印申請單</strong><span>文件要蓋公司章時用</span></a>
+    <a class="pick" href="#dc" id="pickD"><strong>康博 事業處簽呈</strong><span></span></a>
+    <a class="pick" href="#meijia" id="pickL"><strong>載入已簽 PDF</strong><span>補填凱惠設定和 LINE 通知</span></a>
+  </nav>
+  <section id="recent" hidden><h3>最近做過的</h3><ul class="recent" id="recentList"></ul></section>
+  <p class="hint">填寫內容只存在這台電腦的瀏覽器，換電腦不會跟著過去。</p>
+</main>
+<!-- ================= 美加 ================= --><main id="viewM">
   <div class="col">
-    <section class="card ai aiCard">
-      <h2><b>AI</b>一句話描述活動，幫你填好整張</h2>
-      <textarea id="aiBrief" rows="4" placeholder="例：美加X高爾夫嘉年華，發1000張好禮二選一 990 卷（A.12倍素顏光療 原價3000 / B.全方位護膚 原價3500），來源線下通路活動，大使信富家異業合作，期限到6/30"></textarea>
-      <div class="row">
-        <button id="aiGo" class="primary" type="button">AI 擬稿</button>
-        <button id="aiStop" type="button" hidden>停止</button>
-        <p class="hint">AI 會照你們過去申請書的寫法填，送出前請再看過一次。</p>
-      </div>
+    <div class="hd"><h2>貴賓券申請書</h2><span id="exTag" class="example" hidden>灰字是範例</span><button id="clearBtn" class="quiet" type="button">重填（清空）</button></div>
+    <p class="sentence">
+      <span class="seg">我是<select id="unitSel" aria-label="申請單位"></select><input id="unitOther" type="text" placeholder="單位名稱" aria-label="自行輸入申請單位" hidden>的<input id="applicant" type="text" list="applicantList" placeholder="姓名" aria-label="申請人">，</span><span class="seg">要為<input id="act" type="text" placeholder="活動名稱" aria-label="活動名稱">申請<input id="qty" type="number" min="0" inputmode="numeric" placeholder="數量" aria-label="數量（張）">張<select id="vSel" aria-label="券種"><option value="three">好禮三選一</option><option value="two990">好禮二選一 990（信富家）</option><option value="custom">客製券</option></select>，</span><span class="seg">用在<select id="uSel" aria-label="用途"></select>，</span><span class="seg">期限到<span id="deadlines"></span>。<button id="addDeadline" class="quiet" type="button">多一個期限</button></span>
+    </p>
+    <input id="vCustom" type="text" placeholder="請輸入券別內容，例：好禮二選一(A.皮秒雷射1堂 B.肉毒1區)" aria-label="自訂券別內容" hidden>
+    <p class="hint" id="vTypeHint"></p>
+    <div hidden><span id="useTypes"></span><input type="radio" name="m_vType" value="three"><input type="radio" name="m_vType" value="two990"><input type="radio" name="m_vType" value="custom"></div>
+
+    <details class="opt aiCard"><summary>讓 AI 幫我填<span>貼上活動說明就好</span></summary><div class="in">
+      <textarea id="aiBrief" rows="3" aria-label="活動說明" placeholder="例：美加X高爾夫嘉年華，發1000張好禮二選一，期限到6/30"></textarea>
+      <div class="row"><button id="aiGo" class="primary" type="button">開始填</button><button id="aiStop" type="button" hidden>停止</button></div>
       <p id="aiOut" class="aiout" hidden></p>
-    </section>
-
-    <section class="card">
-      <div class="row" style="justify-content:space-between"><h2><b>1</b>基本資料</h2><span id="exTag" class="example" hidden>右邊灰字是範例</span><button id="clearBtn" type="button">重填（清空）</button></div>
-      <div class="grid3">
-        <label class="f">申請品牌<select id="brand"></select></label>
-        <label class="f">申請單位<select id="unitSel"></select></label>
-        <label class="f">申請日期<input id="date" type="date"></label>
-      </div>
-      <input id="unitOther" type="text" placeholder="請輸入申請單位名稱（清單裡沒有的單位）" aria-label="自行輸入申請單位" hidden>
-      <div style="display:flex;flex-direction:column;gap:4px"><span class="lbl">券種</span>
-        <div class="checks">
-          <label><input type="radio" name="m_vType" value="three">好禮三選一</label>
-          <label><input type="radio" name="m_vType" value="two990">好禮二選一 $990</label>
-          <label><input type="radio" name="m_vType" value="custom">其他（自訂內容）</label>
-        </div>
-        <input id="vCustom" type="text" placeholder="請輸入券別內容，例：好禮二選一(A.皮秒雷射1堂 B.肉毒1區)" aria-label="自訂券別內容" hidden>
-        <p class="hint" id="vTypeHint"></p>
-      </div>
-      <label class="f">申請主旨<input id="subject" type="text" placeholder="活動名稱＋好禮內容_申請開卷"></label>
-      <div style="display:flex;flex-direction:column;gap:4px">
-        <span class="lbl">樣式</span>
-        <div class="checks">
-          <label><input id="stPhysical" type="checkbox">實體券</label>
-          <label><input id="stLine" type="checkbox">LINE@優惠券</label>
-          <label><input id="stOther" type="checkbox">其他</label>
-          <input id="styleOther" type="text" placeholder="其他樣式" style="flex:1;min-width:120px">
-        </div>
-      </div>
-      <label class="f">數量（張）<input id="qty" type="number" min="0" inputmode="numeric"></label>
-      <div style="display:flex;flex-direction:column;gap:4px">
-        <span class="lbl">可用分院（不勾分院＝全台美加分院）</span>
-        <div class="checks" id="branchPick"></div>
-      </div>
-      <label class="f">申請人簽名<input id="applicant" type="text" list="applicantList"></label>
-    </section>
-
-    <section class="card">
-      <h2><b>2</b>申請目的與預估目標</h2>
-      <textarea id="purpose" rows="3"></textarea>
-    </section>
-
-    <section class="card">
-      <h2><b>3</b>使用規則</h2>
+    </div></details>
+    <details class="opt"><summary>主旨與目的<span id="sumText"></span></summary><div class="in">
+      <label class="f">申請主旨<input id="subject" type="text"></label>
+      <label class="f">申請目的與預估目標<textarea id="purpose" rows="5"></textarea></label>
+      <label class="f">預估到店率（%，選填，會寫進目的）<input id="rate" type="number" min="0" max="100" inputmode="decimal" placeholder="例：10"></label>
+    </div></details>
+    <details class="opt"><summary>來源與大使<span id="sumSrc"></span></summary><div class="in"><div class="grid2">
+      <label class="f">來源<span class="combo"><input id="source" type="text" placeholder="不清楚可留空" autocomplete="off"><button type="button" class="comboBtn" data-for="source" data-list="sourceList" aria-label="選擇來源">▼</button></span></label>
+      <label class="f">大使<span class="combo"><input id="ambassador" type="text" placeholder="姓名＋編號，可留空" autocomplete="off"><button type="button" class="comboBtn" data-for="ambassador" data-list="ambassadorList" aria-label="選擇大使">▼</button></span></label>
+    </div></div></details>
+    <details class="opt"><summary>樣式與分院<span id="sumSet"></span></summary><div class="in">
+      <div class="fld"><span class="lbl">樣式</span><div class="checks"><label><input id="stPhysical" type="checkbox">實體券</label><label><input id="stLine" type="checkbox">LINE@優惠券</label><label><input id="stOther" type="checkbox">其他</label></div>
+        <input id="styleOther" type="text" placeholder="請寫樣式" aria-label="其他樣式"></div>
+      <div class="fld"><span class="lbl">可用分院</span><div class="checks" id="branchPick"></div></div>
+      <div class="grid2"><label class="f">申請品牌<select id="brand"></select></label><label class="f">申請日期<input id="date" type="date"></label></div>
+    </div></details>
+    <details class="opt"><summary>使用規則<span id="sumRule"></span></summary><div class="in">
       <label class="f">固定規則（每行一條）<textarea id="rules" rows="6"></textarea></label>
-      <button id="resetRules" type="button" style="align-self:flex-start">還原成標準 6 條</button>
-      <div class="grid2">
-        <label class="f">商品提示：來源（按 ▼ 選，也可自己打）<span class="combo"><input id="source" type="text" placeholder="不清楚可留空" autocomplete="off"><button type="button" class="comboBtn" data-for="source" data-list="sourceList" aria-label="選擇來源">▼</button></span></label>
-        <label class="f">商品提示：大使（按 ▼ 選，也可自己打）<span class="combo"><input id="ambassador" type="text" placeholder="例：廖尹安ComeProDG083" autocomplete="off"><button type="button" class="comboBtn" data-for="ambassador" data-list="ambassadorList" aria-label="選擇大使">▼</button></span><small class="hint" style="margin:0">大使請寫「姓名＋編號」，例：廖尹安ComeProDG083（會自動整理格式）</small></label>
-      </div>
+      <button id="resetRules" class="quiet" type="button" style="align-self:flex-start">還原成標準 6 條</button>
       <label class="f">其他附註（每行一條，選填）<textarea id="extra" rows="2" placeholder="例：HC編號TW02809196/林朝陽"></textarea></label>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <span class="lbl">期限（可加多個，會自動轉成民國年）</span>
-        <div id="deadlines" style="display:flex;flex-direction:column;gap:6px"></div>
-        <button id="addDeadline" type="button" style="align-self:flex-start">＋ 再加一個期限</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2><b>4</b>品牌總經理決議（可先勾）</h2>
-      <div style="display:flex;flex-direction:column;gap:4px"><span class="lbl">1.申請是否通過?</span>
-        <div class="checks">
-          <label><input type="radio" name="m_gmPass" value="pass">通過</label>
-          <label><input type="radio" name="m_gmPass" value="fail">未通過，須修正</label>
-          <label><input type="radio" name="m_gmPass" value="">不勾</label>
-        </div></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><span class="lbl">2.決議本次使用的券別類型</span>
-        <div class="checks">
-          <label><input type="radio" name="m_gmType" value="generic">通用貴賓券</label>
-          <label><input type="radio" name="m_gmType" value="custom">客製貴賓券</label>
-          <label><input type="radio" name="m_gmType" value="">不勾</label>
-        </div></div>
-    </section>
+    </div></details>
+    <details class="opt"><summary>總經理決議<span id="sumGm"></span></summary><div class="in">
+      <div class="fld"><span class="lbl">申請是否通過</span><div class="checks"><label><input type="radio" name="m_gmPass" value="">不勾</label><label><input type="radio" name="m_gmPass" value="pass">通過</label><label><input type="radio" name="m_gmPass" value="fail">未通過，須修正</label></div></div>
+      <div class="fld"><span class="lbl">券別類型</span><div class="checks"><label><input type="radio" name="m_gmType" value="">不勾</label><label><input type="radio" name="m_gmType" value="generic">通用貴賓券</label><label><input type="radio" name="m_gmType" value="custom">客製貴賓券</label></div></div>
+    </div></details>
 
     <details class="card">
       <summary>凱惠系統設定資料（總部填寫，可先代填）</summary>
@@ -257,6 +443,7 @@ table.inbox tr.done td{opacity:.55}
       <p class="hint" id="mSignedHint" hidden></p>
       <button id="mSignedClear" type="button" style="align-self:flex-start" hidden>移除已載入的簽核檔</button>
       <button id="mSignedDl" class="primary" type="button" style="align-self:flex-start" hidden>下載已簽 PDF（含凱惠設定）</button>
+      <button id="serialEnd" type="button" style="align-self:flex-start">用起號＋數量算出迄號</button>
       <button id="mRegister" type="button" style="align-self:flex-start">登記券號（之後可在「查詢券號」查到）</button>
       <p class="hint" id="mRegStatus">填好券別序號後會自動登記到「查詢券號」，按鈕可手動再登記一次。</p>
     </details>
@@ -387,8 +574,65 @@ table.inbox tr.done td{opacity:.55}
   <div class="paperwrap"><article class="paper dc" id="dPaper" aria-label="康博簽呈預覽"></article><div class="signedPrev" id="dSignedPrev" hidden></div></div>
 </main>
 
-<!-- ================= 查詢券號 ================= -->
-<main id="viewS" hidden style="grid-template-columns:minmax(0,760px);justify-content:center">
+<!-- ================= 簽呈 ================= -->
+<main id="viewG" hidden>
+  <div class="col">
+    <section class="card ai aiCard">
+      <h2>說要申請什麼，AI 幫你寫好整張</h2>
+      <textarea id="gAiBrief" rows="4" placeholder="例：1月要在向上店辦會員感謝茶會，預計30人，餐點和佈置費用約2萬元，希望主管同意"></textarea>
+      <div class="row"><button id="gAiGo" class="primary" type="button">AI 擬稿</button><button id="gAiStop" type="button" hidden>停止</button><p class="hint">送出前請再看過一次，金額和日期要自己核對。</p></div>
+      <p id="gAiOut" class="aiout" hidden></p>
+    </section>
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><h2>簽呈內容</h2><button id="gClear" type="button">重填（清空）</button></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">要申請哪一類的事</span><div class="checks" id="gKinds"></div><p class="hint">選了之後，詳細說明會先列好要寫的項目。</p></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">簽呈種類</span><div class="checks"><label><input type="radio" name="g_type" value="總部簽呈">總部簽呈</label><label><input type="radio" name="g_type" value="事業處簽呈">事業處簽呈</label></div></div>
+      <label class="f">希望主管同意什麼事？（主旨，1～2 句話）<textarea id="g_subject" rows="2"></textarea></label>
+      <label class="f">為什麼需要？（原因與目的）<textarea id="g_reason" rows="3"></textarea></label>
+      <label class="f">打算怎麼做？（詳細說明：時間、對象、地點、費用）<textarea id="g_detail" rows="8"></textarea></label>
+    </section>
+    <section class="card">
+      <h2>辦理期限與附件</h2>
+      <label class="f">什麼時候要完成？（擬辦作業完成期限）<input id="g_due" type="date"></label>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">是否須用印</span><div class="checks"><label><input type="radio" name="g_seal" value="no">否</label><label><input type="radio" name="g_seal" value="yes">是</label></div></div>
+      <p id="gSealHint" class="hint" hidden>需要用印時，要一起附上用印申請單。<a href="#stamp" style="color:var(--seal)">去填用印申請單</a></p>
+      <label class="f">附件一<input id="g_att1" type="text" placeholder="例：報價單"></label>
+      <label class="f">申請人<input id="g_signer" type="text" autocomplete="off"></label>
+      <details class="opt"><summary>編號與其他附件<span id="sumNo"></span></summary><div class="in">
+        <div class="grid2"><label class="f">簽呈編號<input id="g_no" type="text" placeholder="例：20230701_001"></label>
+          <div class="fld"><span class="lbl">版本</span><div class="checks"><label><input type="radio" name="g_conf" value="一般">一般</label><label><input type="radio" name="g_conf" value="機密">機密</label></div></div></div>
+        <label class="f">附件二<input id="g_att2" type="text"></label>
+        <label class="f">附件三<input id="g_att3" type="text"></label>
+      </div></details>
+    </section>
+  </div>
+  <div class="paperwrap"><article class="paper dc memo" id="gPaper" aria-label="簽呈預覽"></article></div>
+</main>
+
+<!-- ================= 用印申請單 ================= -->
+<main id="viewU" hidden>
+  <div class="col">
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><h2>申請資料</h2><button id="uClear" type="button">重填（清空）</button></div>
+      <div class="grid2"><label class="f">申請單位<input id="u_unit" type="text" list="unitList"></label><label class="f">申請日期<input id="u_date" type="date"></label></div>
+      <label class="f">申請用印公司<input id="u_company" type="text" placeholder="要蓋哪一家公司的章"></label>
+      <label class="f">份數<input id="u_copies" type="text" placeholder="例：一式2份"></label>
+      <label class="f">用途<textarea id="u_use" rows="3"></textarea></label>
+    </section>
+    <section class="card">
+      <h2>勾選用印內容</h2>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">計畫屬性</span><div class="checks" id="u_plan"></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">請印項目</span><div class="checks" id="u_items"></div></div>
+      <label class="f">其他項目說明（有勾「其他」才填）<input id="u_itemOther" type="text"></label>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="lbl">請印種類</span><div class="checks" id="u_kinds"></div></div>
+      <label class="f">會辦單位<input id="u_co" type="text"></label>
+      <label class="f">申請人<input id="u_signer" type="text" autocomplete="off"></label>
+    </section>
+  </div>
+  <div class="paperwrap"><article class="paper stampf" id="uPaper" aria-label="用印申請單預覽"></article></div>
+</main>
+
+<!-- ================= 查詢券號 ================= --><main id="viewS" hidden style="grid-template-columns:minmax(0,760px);justify-content:center">
   <section class="card">
     <h2><b>查詢</b>券號</h2>
     <p class="hint">輸入一張券的號碼（例如 MGA13530），會找出它屬於哪一批、期限、來源和大使。也可以輸入活動名稱或關鍵字。</p>
@@ -425,7 +669,7 @@ table.inbox tr.done td{opacity:.55}
 <datalist id="unitList"><option value="信富家"><option value="數創部"><option value="好的行銷"></datalist>
 <datalist id="branchList"><option value="全台美加分院"><option value="全台DC分院"><option value="全台美加、DC分院"></datalist>
 <datalist id="applicantList"></datalist>
-<datalist id="sourceList"><option value="線下通路活動"><option value="專案活動"><option value="異業合作"><option value="股東介紹(含股東)"><option value="(信富家)代言大使本人"><option value="(信富家)代言大使介紹"><option value="TM介紹(含同仁)"><option value="法布甜介紹(含同仁)"><option value="集團資源"><option value="在地化經營-店內大使"><option value="在地化經營-商圈異業結盟"><option value="在地化經營-在地鄰里社群"></datalist>
+<datalist id="sourceList"><option value="大使"><option value="線下通路活動"><option value="異業合作"><option value="股東介紹"></datalist>
 <datalist id="ambassadorList"><option value="信富家異業合作"><option value="專案好的行銷"></datalist>
 <datalist id="dcRegularList"><option value="好友分享券-全方位寶肝課程*1堂"><option value="DC頂級3合1券(寶肝活力點滴課程1堂＋身體老化指數檢測1堂＋高階血管風險檢測1堂)"><option value="保肝針*1堂"></datalist>
 
@@ -567,7 +811,7 @@ const M_EXAMPLE = {
   _example:true
 };
 const M_BLANK = {brand:"美加診所",unit:"",date:iso(today),applicant:"",subject:"",stPhysical:true,stLine:false,stOther:false,styleOther:"",qty:"",branches:"全台美加分院",
-  purpose:"",rules:STD_RULES.join("\n"),source:"",ambassador:"",extra:"",deadlines:[""],khName:"",khContent:"",khSerial:"",khAuto:true,gmPass:"",gmType:"",vType:"custom",_example:false};
+  purpose:"",rules:STD_RULES.join("\n"),source:"",ambassador:"",extra:"",deadlines:[""],khName:"",khContent:"",khSerial:"",khAuto:true,gmPass:"",gmType:"",vType:"custom",act:"",rate:"",useType:"活動推廣",_example:false};
 // 新開的空白申請書：券種預設「好禮三選一」
 const M_NEW = () => Object.assign(structuredClone(M_BLANK), {vType:"three", khContent:"好禮三選一(A.煥膚光療 B.保濕潤澤導入 C.針劑(美白/護肝擇一))", deadlines:M_EXAMPLE.deadlines.slice()});
 // 常態券種
@@ -665,7 +909,7 @@ $("unitSel").addEventListener("change",()=>{
   S._example=false; mSave(); mRender();
 });
 $("unitOther").addEventListener("input",()=>{ S.unit=$("unitOther").value; S._example=false; mSave(); mRender(); });
-const M_FIELDS = ["date","applicant","subject","styleOther","qty","purpose","rules","source","ambassador","extra","khName","khContent","khSerial","stPhysical","stLine","stOther","khAuto"];
+const M_FIELDS = ["act","rate","date","applicant","subject","styleOther","qty","purpose","rules","source","ambassador","extra","khName","khContent","khSerial","stPhysical","stLine","stOther","khAuto"];
 let S = load("voucher-draft", M_NEW());
 // 清掉之前誤把「AI 指令」貼回來時留下的欄位說明文字
 (function cleanPlaceholders(){
@@ -782,7 +1026,7 @@ function mFill(){
   fillFields(S, M_FIELDS, ""); fillUnit(); mDeadlines();
   if(!S.branchSel) S.branchSel=parseBranches(S.branches);
   setBranches(S.branchSel); buildBranchPick();
-  ["gmPass","gmType","vType"].forEach(k=>document.querySelectorAll(`input[name="m_${k}"]`).forEach(r=>r.checked = r.value===(S[k]??"")));
+  ["gmPass","gmType","vType","useType"].forEach(k=>document.querySelectorAll(`input[name="m_${k}"]`).forEach(r=>r.checked = r.value===(S[k]??"")));
   const custom = !VTYPES[S.vType];
   $("vCustom").hidden = !custom; $("vCustom").value = custom ? (S.khContent||"") : "";
   $("vTypeHint").textContent = custom ? "" : "券別內容：" + VTYPES[S.vType].content;
@@ -878,14 +1122,15 @@ ${M_AI_EXAMPLES}
 ${brief}
 
 只回傳一個 JSON 物件，欄位如下（不知道的欄位給空字串或空陣列，不要猜）：
-{"subject":"主旨","qty":"數字字串","branches":"可用分院：沒限定就給「全台美加分院」；有限定就只能從 ${MJ_BRANCHES.join("、")} 選，多家用、分隔（例：說台中＝台中向上、台中崇德；說台北＝台北仁愛）","purpose":"申請目的與預估目標","source":"商品提示的來源，只能從這些選一個：線下通路活動、專案活動、異業合作、股東介紹(含股東)、(信富家)代言大使本人、(信富家)代言大使介紹、TM介紹(含同仁)、法布甜介紹(含同仁)、集團資源；描述沒明講就給空字串","ambassador":"商品提示的大使，只有描述明講時才填（常用：信富家異業合作、專案好的行銷），不可用人名猜，不確定就給空字串","extra":"其他附註（例如 HC 編號），描述有明講才填，多條用\\n分隔，沒有就空字串","deadlines":["YYYY-MM-DD"],"khName":"券別名稱（通常是主旨去掉_申請開卷，可加金額如990）","khContent":"券別內容","vType":"券種：three＝好禮三選一（煥膚光療／保濕潤澤導入／針劑美白或護肝擇一），two990＝好禮二選一$990（12倍素顏光療／全方位護膚），都不是就給 custom；描述沒講清楚時用 two990","unit":"申請單位（描述有提到才填）","check":"一句話提醒申請人要再確認的地方，沒有就空字串"}`,
+{"subject":"主旨","qty":"數字字串","branches":"可用分院：沒限定就給「全台美加分院」；有限定就只能從 ${MJ_BRANCHES.join("、")} 選，多家用、分隔（例：說台中＝台中向上、台中崇德；說台北＝台北仁愛）","purpose":"申請目的與預估目標","source":"商品提示的來源，只能從這些選一個：大使、線下通路活動、異業合作、股東介紹；描述沒明講就給空字串","ambassador":"商品提示的大使，只有描述明講時才填（常用：信富家異業合作、專案好的行銷），不可用人名猜，不確定就給空字串","extra":"其他附註（例如 HC 編號），描述有明講才填，多條用\\n分隔，沒有就空字串","deadlines":["YYYY-MM-DD"],"khName":"券別名稱（通常是主旨去掉_申請開卷，可加金額如990）","khContent":"券別內容","useType":"用途，只能從這幾個選：${Object.keys(USE_TYPES).join("、")}；看不出來給 活動推廣","useAmb":"用途是大使拓圈時的大使姓名，描述有提到才填，不可猜，沒有就空字串","useAmbNo":"大使編號，描述有提到才填，不可猜，沒有就空字串","vType":"券種：three＝好禮三選一（煥膚光療／保濕潤澤導入／針劑美白或護肝擇一），${XFJ?"two990＝好禮二選一$990（12倍素顏光療／全方位護膚），":""}都不是就給 custom；描述沒講清楚時用 three","unit":"申請單位（描述有提到才填）","check":"一句話提醒申請人要再確認的地方，沒有就空字串"}`,
   apply:r=>{
     // 來源、大使不自動帶入，讓申請人自己選
     ["subject","branches","purpose","extra","khName","khContent","unit"].forEach(k=>{ const v=str(r[k]); if(v) S[k]=v; });
     const q=str(r.qty).replace(/[^\d]/g,""); if(q) S.qty=q;
     if(Array.isArray(r.deadlines)){ const d=r.deadlines.map(str).map(fixIso).filter(isoOk); if(d.length) S.deadlines=d; }
     S.branchSel=parseBranches(S.branches);
-    const vt=str(r.vType); if(VTYPES[vt]) applyVType(vt); else if(vt==="custom") S.vType="custom";
+    const ut=str(r.useType); if(USE_TYPES[ut]){ S.useType=ut; S.who=""; S.useAmb=str(r.useAmb); S.useAmbNo=str(r.useAmbNo); S.useSh=S.useShNo=""; S.useNote=""; }
+    const vt=str(r.vType); if(VTYPES[vt]) applyVType(vt); else if(vt) S.vType="custom";
     S.khAuto=true; S._example=false; mSave(); mFill(); return str(r.check);
   }});
 
@@ -1093,15 +1338,16 @@ ${brief}
 
 // ================= view switching & actions =================
 function view(){
-  let v = location.hash==="#dc" ? "dc" : (location.hash==="#search" ? "search" : "meijia");
-  if(v==="dc" && !XFJ) v="meijia";
+  let v = location.hash==="#dc" ? "dc" : (location.hash==="#search" ? "search" : ({"#meijia":"meijia","#memo":"memo","#stamp":"stamp"}[location.hash] || "home"));
+  if(v==="dc" && !HQ) v="home";   // 康博簽呈已從選單拿掉；只留給承辦人載入舊的已簽 PDF
   return v;
 }
 function showView(){
   const v=view();
-  $("viewM").hidden=v!=="meijia"; $("viewD").hidden=v!=="dc"; $("viewS").hidden=v!=="search";
-  [["tabM","meijia"],["tabD","dc"],["tabS","search"]].forEach(([id,k])=>{ if(v===k) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current"); });
-  document.querySelector(".formActions").hidden = v==="search";
+  $("viewH").hidden=v!=="home"; $("viewG").hidden=v!=="memo"; $("viewU").hidden=v!=="stamp"; $("loadSignedBtn").hidden=!HQ; $("viewM").hidden=v!=="meijia"; $("viewD").hidden=v!=="dc"; $("viewS").hidden=v!=="search";
+  $("crumb").textContent={home:"",meijia:"貴賓券申請書",dc:"康博 事業處簽呈",memo:"簽呈",stamp:"用印申請單",search:"查詢券號"}[v]; $("crumbSep").hidden=v==="home";
+  [["tabH","home"],["tabG","memo"],["tabU","stamp"],["tabM","meijia"],["tabD","dc"],["tabS","search"]].forEach(([id,k])=>{ if(v===k) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current"); });
+  document.querySelector(".formActions").hidden = v==="search"||v==="home";
   $("dlBtn").textContent = v==="dc" ? "下載 Excel 檔" : "下載 Word 檔";
   if(v==="search") setTimeout(()=>$("sq").focus(),0);
 }
@@ -1126,6 +1372,8 @@ const GIFT_OPTIONS = {
 const STOCK_BATCHES = [
   // 信富家大使990 是另一款設計（跟百峯那張 990 不同）
   {prefix:"MSF", a:20001, b:22000, label:"信富家大使專屬990好禮二選一", src:"voucher-xfj-990.jpg"},
+  {prefix:"MSF", a:32001, b:33000, label:"2026信富家 美加高爾夫嘉年華990券（發印1000張）", src:"voucher-golf-990.jpg"},
+  {prefix:"DCZ", a:1010, b:2009, label:"2026信富家 康博高爾夫嘉年華990券（發印1000張）", src:"voucher-kb-golf-990.jpg"},
   {prefix:"MSF", a:30001, b:32000, label:"婚展2026新券（信富家婚展發印）", src:"voucher-wedding-990.jpg"},
   {prefix:"MGA", a:13001, b:16000, label:"美加三選一券（發印3000張）", src:"voucher-mj-three.jpg"},
   {prefix:"MGA", a:16001, b:19000, label:"2026MEGA三選一券_醫師券（發印3000張）", src:"voucher-mj-three-doctor.jpg"},
@@ -1163,7 +1411,7 @@ function voucherImage(r){
   // 康博診所券（DCF 好友分享券、DEE 三項好禮）：要放在高爾夫規則前面，林口東華高爾夫球俱樂部用的是康博三項好禮券
   if (/好友分享券|全方位寶肝課程/.test(t)) return {src:"voucher-kb-share.jpg", alt:"康博診所 好友分享券（全方位寶肝課程1堂）券樣"};
   if (/寶肝活力點滴/.test(t) && /血管風險|老化指數/.test(t)) return {src:"voucher-kb-three.jpg", alt:"康博診所 三項好禮（價值4,500）券樣"};
-  // 高爾夫球展場券（MSF32001-33000）是另外印的券，跟婚展馬戲團券不同；還沒有券樣圖
+  // 高爾夫嘉年華券由 STOCK_BATCHES 的印製區間決定；其他高爾夫活動不猜券樣
   if (/高爾夫/.test(t)) return null;
   if (/谷慕/.test(t)) return {src:"voucher-gumumu.jpg", alt:"谷慕慕×美加醫美 好禮二選一 券樣"};
   if (/泰晶殿週年慶/.test(t) || /^TGB/.test(serial)) return {src:"voucher-tjd-two.jpg", alt:"泰晶殿×美加 專案二選一 券樣"};
@@ -1176,6 +1424,7 @@ function voucherImage(r){
 function giftOptions(content, name){
   const c = String(content||"");
   if (/泰晶殿週年慶/.test(String(name||"")) || /特殊二選一/.test(c) && /泰晶殿/.test(String(name||""))) return {title:"專案二選一，泰晶殿×美加", items:GIFT_OPTIONS.taijing};
+  if (/康博/.test(c + " " + String(name||"")) && /高爾夫/.test(c + " " + String(name||"")) && /990|二選一/.test(c)) return {title:"好禮二選一 $990，康博診所", items:["A. 單脈無針靜脈雷射 30分／堂（原價 2500）","B. 氫氧森活課程 一堂（原價 3000）"]};
   if (/谷慕慕|谷慕幕/.test(c + " " + String(name||""))) return {title:"好禮二選一，谷慕慕異業合作", items:GIFT_OPTIONS.gumumu};
   // 百峯／小金井／一太衛浴：實際印的是 990 好禮二選一（12倍素顏光療／全方位護膚），限定向上分院
   if (/百峯|小金井|一太衛浴/.test(String(name||"")) && /990|二選一/.test(c) && !/三選一/.test(c)) return {title:"好禮二選一 $990，限定向上分院使用", items:GIFT_OPTIONS.two990};
@@ -1239,7 +1488,7 @@ function renderSearch(results, q){
     $("sqMsg").textContent="「"+q+"」還沒登記到資料庫（不知道是哪個活動、期限），但它在常用券的印製區間內：";
     box.append(h("article",{class:"card",style:"background:var(--field)"},
       h("strong",{style:"font-size:16px"}, sb.label),
-      sqField("印製區間", sb.prefix+sb.a+"-"+sb.prefix+sb.b),
+      sqField("印製區間", sb.prefix+String(sb.a).padStart(5,"0")+"-"+sb.prefix+String(sb.b).padStart(5,"0")),
       !sb.src ? null : h("figure",{style:"margin:0;display:flex;flex-direction:column;gap:4px"},
         h("span",{class:"lbl"},"券樣（正面）"),
         h("a",{href:sb.src,target:"_blank",rel:"noopener"},
@@ -1362,7 +1611,8 @@ $("copyBtn").onclick=()=>copyText(view()==="dc"? dPlain() : mPlain(), "已複製
 
 // ================= 送出給承辦人（Google Apps Script） =================
 async function makePdfBlob(){
-  const el = view()==="dc" ? $("dPaper") : $("paper");
+  const own = {memo:"gPaper",stamp:"uPaper"}[view()];   // 簽呈、用印申請單
+  const el = own ? $(own) : view()==="dc" ? $("dPaper") : $("paper");
   if(!window.html2canvas || !window.jspdf) throw new Error("PDF 工具沒載入，請重新整理頁面");
   el.classList.add("capturing");
   try{
@@ -1380,6 +1630,7 @@ async function makePdfBlob(){
       const x=(pw-w)/2+(r.left-P.left)/P.width*w, yt=m+(r.top-P.top)/P.height*hh, cw=r.width/P.width*w, ch=r.height/P.height*hh;
       pos[td.dataset.hq]=[+(x*k).toFixed(1), +((ph-yt-ch)*k).toFixed(1), +(cw*k).toFixed(1), +(ch*k).toFixed(1)];
     });
+    if(own){ pdf.setProperties({title:baseName()}); return pdf.output("blob"); }
     // 把填寫內容藏在 PDF 裡，主管簽完載回來時可以還原表單
     const payload = b64enc(JSON.stringify({v:1, form:view(), data: view()==="dc" ? D : S, pos}));
     pdf.setProperties({title: baseName(), subject:"貴賓券申請小幫手", creator:"貴賓券申請小幫手", keywords: MARK+payload});
@@ -1414,13 +1665,16 @@ async function findVoucherData(buf){
 const HQ = new URLSearchParams(location.search).has("hq");
 // 信富家專用：網址加 ?xfj 才看得到「康博 事業處簽呈」（承辦人網址也看得到）
 const XFJ = HQ || new URLSearchParams(location.search).has("xfj");
+// 990 券只給信富家用：門店網址沒有這個選項
+if(!XFJ){ delete VTYPES.two990; document.querySelectorAll('#vSel option[value="two990"],input[name="m_vType"][value="two990"]').forEach(e=>e.remove()); }
 if(!HQ){
   $("loadSignedBtn").hidden = true;
   document.querySelectorAll("details.card").forEach(d=>{
     if(/凱惠|小總部|LINE/.test(d.querySelector("summary")?.textContent||"")) d.hidden = true;
   });
 }
-if(!XFJ) $("tabD").hidden = true;     // 門店只有美加貴賓券申請書
+$("pickL").hidden=!HQ; $("pickL").onclick=()=>$("signedPdf").click();
+$("tabD").hidden = true; $("pickD").hidden = true;   // 康博簽呈改用康博自己的網站     // 門店只有美加貴賓券申請書
 // ===== 讀 PDF 上的文字（舊的 Word／Excel 簽呈） =====
 const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
 const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -1673,7 +1927,7 @@ function parseFormText(raw){
   return null;
 }
 function openHQSections(viewId){
-  const v=$(viewId); let first=null;
+  const v=$(viewId); let first=null; v._go?.(2);
   v.querySelectorAll("details.card").forEach(d=>{ const t=d.querySelector("summary")?.textContent||""; if(/凱惠|小總部|LINE/.test(t)){ d.open=true; if(!first && /凱惠|小總部/.test(t)) first=d; } });
   first?.scrollIntoView({behavior:"smooth", block:"start"});
   first?.querySelector("input,textarea")?.focus({preventScroll:true});
@@ -1759,13 +2013,15 @@ $("smSend").onclick=async()=>{
     $("smStatus").textContent="送出失敗："+(e?.message||e?.code||"請檢查網路後再試一次")+"。也可以先按「下載 PDF」再自己傳給承辦人。";
   }finally{ btn.disabled=false; }
 };
-const baseName = () => view()==="dc"
+const baseName = () => view()==="memo" ? G.type+"_"+safeName(G.subject||G.no||"未命名").slice(0,30)
+  : view()==="stamp" ? "用印申請單_"+safeName(U.use||U.unit||"未命名").slice(0,30)
+  : view()==="dc"
   ? "DC-體驗券開券簽呈_"+safeName(D.cUnit||D.no||"未命名")
   : "貴賓券申請書_"+safeName((S.subject||"未命名").replace(/_申請開卷$/,""));
 // 門店按「下載 PDF」時，背景自動把 PDF 寄給承辦人（Gmail 通知＋存到雲端硬碟）。
 // 承辦人網址（?hq）不寄；同一份內容重複下載不會重寄。
 async function autoNotify(pdf){
-  if(HQ || !CONFIG.scriptUrl) return;
+  if(HQ || !CONFIG.scriptUrl || view()==="memo" || view()==="stamp") return;   // 簽呈、用印申請單不寄給券的承辦人
   const isDC = view()==="dc"; const st = isDC ? D : S;
   const text = isDC ? dPlain() : mPlain();
   let sig=""; try{ sig = String(text.length)+":"+text.slice(0,200)+text.slice(-200); }catch(e){}
@@ -1798,6 +2054,7 @@ $("pdfBtn").onclick=async()=>{
     if(signed && signed.form===view()){ await exportSigned(); return; }   // 已載入簽核檔：下載保留主管簽名的版本
     const pdf = await makePdfBlob();
     await saveFile(baseName()+".pdf", pdf);
+    saveRecent();
     autoNotify(pdf).catch(e=>console.warn("notify", e));
   }catch(e){
     if(e && e.code==="declined") toast("已取消下載");
@@ -1814,7 +2071,386 @@ $("dlBtn").onclick=async()=>{
     else toast("下載失敗："+(e?.message||e?.code||"請再試一次"),true);
   }finally{ btn.disabled=false; }
 };
-mFill(); dFill(); showView();
+// ================= 簽呈（總部／事業處） =================
+const G_NEW=()=>({type:"總部簽呈",conf:"一般",no:iso(new Date()).replace(/-/g,"")+"_001",subject:"",reason:"",detail:"",due:"",seal:"no",att1:"",att2:"",att3:"",signer:""});
+const G_TEXT=["no","subject","reason","detail","due","att1","att2","att3","signer"], G_RADIO=["type","conf","seal"];
+let G=load("memo-draft",G_NEW());
+const rocParts=v=>{ if(!v) return ["　","　","　"]; const [y,m,d]=v.split("-"); return [y-1911,+m,+d]; };
+function gRender(){
+  const [y,m,d]=rocParts(G.due), sec=(a,b)=>h("div",{class:"sec"},a,h("small",null,b)), biz=G.type==="事業處簽呈";
+  $("gPaper").replaceChildren(
+    h("div",{class:"dchead"},h("span",{style:"border:1px solid #555;padding:0 14px;font-size:11px"},"版本"),h("h3",null,G.type),h("span",null,box(G.conf==="機密")+"機密　"+box(G.conf!=="機密")+"一般")),
+    h("div",{style:"text-align:right;font-size:12px"},"簽呈編號：",h("b",null,G.no)),
+    sec("一、主旨","1~2句話簡述簽呈主旨"),h("div",{class:"box mid"},G.subject),
+    sec("二、原因與目的","說明簽呈內容之原因或目的"),h("div",{class:"box mid"},G.reason),
+    sec("三、詳細說明","概述5W1H(When、Who、Where、What、Why、How)；其他詳細參考資料請於附件提供"),h("div",{class:"box big"},G.detail),
+    sec("四、擬辦規劃","簽呈核決後，預計執行的後續作業事項及預計辦理期限"),
+    h("div",{class:"box"},"如奉　核可，逕行辦理後續作業。\n擬辦作業完成期限：　"+y+" 年　"+m+" 月　"+d+" 日\n是否須用印：　"+box(G.seal==="yes")+" 是【請於附件附上用印申請單及需用印文件】　"+box(G.seal!=="yes")+" 否"),
+    sec("五、附件說明","請列舉各項附件標題，並於簽呈中依序附上各項附件內容"),h("div",{class:"box"},"附件一　"+G.att1+"\n附件二　"+G.att2+"\n附件三　"+G.att3),
+    h("div",{class:"signs"},h("span",null,"董事長："),h("span",null,"執行長："),h("span",null,"會簽單位主管："),h("span",null,"處級主管："),h("span"),h("span"),h("span",null,biz?"事業處總經理：":""),h("span",null,"申請人："+G.signer)),
+    h("p",{class:"fine"},"※ 核決通知：核決後之簽呈紙本由最終核決人歸檔，最終核決人亦須負責將簽呈掃描檔寄送給會知單位及其他與簽單位"));
+  $("gSealHint").hidden=G.seal!=="yes";
+}
+const gSave=()=>{ store("memo-draft",G); gRender(); };
+function gFill(){ fillFields(G,G_TEXT,"g_"); G_RADIO.forEach(k=>document.querySelectorAll(`input[name="g_${k}"]`).forEach(r=>r.checked=r.value===G[k])); gRender(); }
+bindFields(()=>G,G_TEXT,"g_",gSave);
+G_RADIO.forEach(k=>document.querySelectorAll(`input[name="g_${k}"]`).forEach(r=>r.addEventListener("change",()=>{ G[k]=r.value; gSave(); })));
+armClear("gClear",()=>{ G=Object.assign(G_NEW(),{type:G.type,signer:G.signer}); store("memo-draft",G); gFill(); toast("已清空"); });
+runAI({go:"gAiGo",stop:"gAiStop",out:"gAiOut",briefEl:"gAiBrief",emptyMsg:"先用一兩句話說明要申請什麼：時間、對象、要做的事、費用。",
+  prompt:brief=>`你是台灣醫美集團的行政同事，幫忙寫公司內部「${G.type}」。請用繁體中文、台灣用語，語氣正式精簡。描述沒提到的數字、金額、日期、人名一律不要編，改寫在 check 提醒補上。
+【今天日期】${iso(today)}
+【要申請的事】
+${brief}
+只回傳一個 JSON 物件（不知道的欄位給空字串）：
+{"subject":"主旨，1~2句，以「因應…，擬…，敬請核示。」為骨架","reason":"原因與目的，2~3句","detail":"詳細說明，用 1. 2. 3. 分點，點與點之間用換行，涵蓋時間、對象、地點、內容、方式、費用中有提到的部分","due":"擬辦完成期限 YYYY-MM-DD，只有描述明確寫出完成日期才填，否則一定給空字串，不可推測","check":"需要使用者補充或確認的事，沒有就空字串"}`,
+  apply:r=>{ const s=x=>String(x??"").trim(); ["subject","reason","detail"].forEach(k=>{ if(s(r[k])) G[k]=s(r[k]); }); if(isoOk(s(r.due))) G.due=s(r.due); store("memo-draft",G); gFill(); return s(r.check); }});
+
+// ================= 用印申請單 =================
+const U_PLAN=["政府補助案","政府標案","合約書","政府競賽","其他"];
+const U_ITEMS=[["計畫書","證書(證明書)","聘書"],["合約書","授權書"],["榮譽狀(感謝狀)","申請書","通知書","經費表單","保證書"],["其他"]];
+const U_KINDS=[["大章","小章(負責人章)","會計章"],["負責人中文簽名章"],["鋼印","騎縫章"]];
+const U_NEW=()=>({unit:"",date:iso(new Date()),company:"",copies:"",use:"",plan:[],items:[],itemOther:"",kinds:[],co:"",signer:""});
+const U_TEXT=["unit","date","company","copies","use","itemOther","co","signer"];
+let U=load("stamp-draft",U_NEW());
+function uRender(){
+  const [y,m,d]=rocParts(U.date), T=(n,...k)=>h("td",{class:"c",...n},...k);
+  const opts=(rows,k)=>h("div",{style:"display:flex;flex-direction:column;gap:14px"},rows.map(r=>h("div",{class:"opt"},r.map(o=>h("span",null,box(U[k].includes(o))+o+(k==="items"&&o==="其他"?"（請說明）"+(U.itemOther||"＿＿＿＿＿＿＿＿＿＿＿＿＿＿"):""))))));
+  const cg=h("colgroup",null,[1271,1997,2852,568,227,1213,2000].map(w=>h("col",{style:"width:"+(w/101.28).toFixed(2)+"%"})));
+  $("uPaper").replaceChildren(h("h3",null,"康博集團用印申請單"),h("p",{class:"sdate"},y+" 年 "+m+" 月 "+d+" 日"),
+    h("table",null,cg,h("tbody",null,
+      h("tr",{style:"height:84px"},T({},"申請\n單位"),T({colspan:4},U.unit),T({},"份數"),T({},U.copies)),
+      h("tr",{style:"height:72px"},T({},"申請用印\n公司"),h("td",{colspan:6},U.company)),
+      h("tr",{style:"height:66px"},T({},"用  途"),h("td",{colspan:6},U.use)),
+      h("tr",{style:"height:58px"},T({},"計畫\n屬性"),h("td",{colspan:6},opts([U_PLAN],"plan"))),
+      h("tr",{style:"height:170px"},T({},"請印\n項目\n(請v選)"),h("td",{colspan:6},opts(U_ITEMS,"items"))),
+      h("tr",{style:"height:134px"},T({},"請印\n種類\n(請v選)"),h("td",{colspan:2},opts(U_KINDS,"kinds")),T({colspan:2},"會辦\n單位"),T({colspan:2},U.co)),
+      h("tr",null,T({colspan:2},"申請人"),T({colspan:2},"單位主管"),T({colspan:3},"會計")),
+      h("tr",{style:"height:104px"},T({colspan:2},U.signer),T({colspan:2},""),T({colspan:3},"")))),
+    h("div",{class:"notes"},h("div",null,"附註："),h("p",null,"一、除已決行之公文外，凡須加蓋各項印信之文件，均須填寫本單經單位主管核章後，至會計用印。"),h("p",null,"二、以影印本申請用印之文件，須由承辦單位加蓋「核與正本相符」章戳並蓋章證明後再行請印。")));
+}
+const uSave=()=>{ store("stamp-draft",U); uRender(); };
+function uFill(){ fillFields(U,U_TEXT,"u_");
+  [["plan",U_PLAN],["items",U_ITEMS.flat()],["kinds",U_KINDS.flat()]].forEach(([k,list])=>$("u_"+k).replaceChildren(...list.map(o=>{ const c=h("input",{type:"checkbox"}); c.checked=U[k].includes(o); c.onchange=()=>{ U[k]=c.checked?[...U[k],o]:U[k].filter(x=>x!==o); uSave(); }; return h("label",null,c,o); })));
+  uRender(); }
+bindFields(()=>U,U_TEXT,"u_",()=>{ if(U.itemOther&&!U.items.includes("其他")){ U.items=[...U.items,"其他"]; uSave(); const p=document.activeElement; uFill(); p?.focus(); } else uSave(); });
+armClear("uClear",()=>{ U=Object.assign(U_NEW(),{unit:U.unit,signer:U.signer}); store("stamp-draft",U); uFill(); toast("已清空"); });
+gFill(); uFill();
+mFill(); dFill(); showView();// ===== 一步一步填：把左邊的欄位分成三步，欄位本身不變 =====
+function setupWizard(viewId, names, groupOf, checks){
+  const v=$(viewId), wrap=v.querySelector(".paperwrap"); v.classList.add("wiz");
+  const list=h("div",{class:"miss",role:"status"}), dl=h("button",{class:"primary",type:"button"},"下載 PDF"), dl2=h("button",{class:"primary done",type:"button"},"下載 PDF");
+  dl.onclick=dl2.onclick=()=>$("pdfBtn").click();
+  v.querySelector(".col").append(dl2); wrap.prepend(h("section",{class:"sendcheck","aria-label":"送出前檢查"},list,dl));
+  let shown=null;
+  function check(){
+    const miss=checks().filter(c=>!c[1]), key=miss.map(c=>c[0]).join(); if(key===shown) return; shown=key;
+    list.replaceChildren(...(miss.length ? [h("span",null,"還沒填："),...miss.map(([n,,,id])=>{ const b=h("button",{type:"button"},n); b.onclick=()=>{ const e=$(id), d=e?.closest("details"); if(d) d.open=true; e?.scrollIntoView({block:"center"}); (e?.matches("div")?e.querySelector("input"):e)?.focus({preventScroll:true}); }; return b; })] : [h("p",{class:"good"},"都填好了，看過沒問題就可以下載。")]));
+  }
+  checks().forEach(([,,,id])=>{ const l=$(id)?.closest("label.f")?.firstChild; if(l?.nodeType===3) l.replaceWith(h("span",null,l.textContent,h("span",{class:"req","aria-hidden":"true"}," *"))); });
+  v._go=()=>{}; new MutationObserver(check).observe(wrap.querySelector(".paper"),{childList:true}); check();
+}
+const has=x=>!!String(x??"").trim();
+setupWizard("viewG",["簽呈內容","期限與附件"],(c,i)=>i<2?0:1,()=>[
+  ["主旨",has(G.subject),0,"g_subject"],["原因與目的",has(G.reason),0,"g_reason"],["詳細說明",has(G.detail)&&G.detail!==G.autoDetail,0,"g_detail"],
+  ["完成期限",has(G.due),1,"g_due"],["申請人",has(G.signer),1,"g_signer"]],"下載後請主管依序簽名，附件要一起附上。");
+setupWizard("viewU",["申請資料","用印內容"],(c,i)=>i,()=>[
+  ["申請單位",has(U.unit),0,"u_unit"],["申請用印公司",has(U.company),0,"u_company"],["份數",has(U.copies),0,"u_copies"],["用途",has(U.use),0,"u_use"],
+  ["請印項目",U.items.length>0,1,"u_items"],["請印種類",U.kinds.length>0,1,"u_kinds"],["申請人",has(U.signer),1,"u_signer"]],"下載後請單位主管核章，再送會計用印。");
+setupWizard("viewM",HQ?["填活動資料","確認文字","總部設定"]:["填活動資料","確認文字"],(c,i)=>i<2?0:i<4?1:2,()=>[
+  ["活動名稱",has(S.subject),0,"act"],["數量",has(S.qty),0,"qty"],["使用期限",(S.deadlines||[]).some(has),0,"dl0"],
+  ["申請單位",has(S.unit),0,"unitSel"],["申請目的",has(S.purpose),1,"purpose"]]);setupWizard("viewD",["簽呈內容","券與對象","總部設定"],(c,i)=>i<2?0:i<5?1:2,()=>[
+  ["主旨",has(D.subject),0,"d_subject"],["原因與目的",has(D.reason),0,"d_reason"],["詳細說明",has(D.detail),0,"d_detail"],
+  ["申請人",has(D.person),1,"d_person"],["數量",has(D.qty),1,"d_qty"],["常規內容",D.kind==="project"||has(D.regular),1,"d_regular"],
+  ["療程券期限",has(D.expiry),1,"d_expiry"],["療程券單位",has(D.cUnit),1,"d_cUnit"],["貴賓對象",has(D.cTarget),1,"d_cTarget"]]);
+
+// ===== 貴賓券：活動名稱＋用途 → 自動寫主旨、券別名稱、申請目的（自己改過的不會被蓋掉） =====
+// a＝活動名稱 g＝券 w＝發給誰 x＝大使姓名或其他用途
+const USE_TYPES={
+  "活動推廣":{eg:"展覽、講座、茶會",who:"活動來賓",text:(a,g,w)=>`配合「${a}」活動，於現場發放${g}給${w}，邀請到店體驗美加醫美服務，增加品牌曝光並帶動新客進店。`},
+  "贊助獎項":{eg:"路跑、抽獎、比賽",who:"得獎者",text:(a,g,w)=>`贊助「${a}」活動，以${g}作為活動獎項頒發給${w}，藉活動提升美加品牌能見度，並引導${w}到店體驗。`},
+  "大使拓圈":{eg:"大使介紹朋友",who:"大使推薦的貴賓",text:(a,g,w,x,n)=>`因應「${a}」，由大使${x?"「"+x+"」":""}${n?"（編號 "+n+"）":""}發放${g}給${w}，透過大使人脈接觸潛在客群，帶動新客到店。`},
+  "媒體公關":{eg:"記者會、媒體餐敘",who:"出席的媒體朋友",text:(a,g,w)=>`藉由「${a}」與媒體互動，提供${g}給${w}親自到店體驗，提升美加在媒體端的曝光，作為後續報導與口碑分享的基礎。`},
+  "股東／貴賓回饋":{eg:"股東會、VIP 答謝",who:"貴賓",text:(a,g,w,x,n)=>`因應「${a}」，發放${g}給${x?"股東「"+x+"」"+(n?"（編號 "+n+"）":""):w}作為回饋，感謝長期支持，維繫關係並提升回訪。`},
+  "門店導流":{eg:"開幕、來店禮",who:"附近的潛在新客",text:(a,g,w)=>`為提升「${a}」來客數，發放${g}給${w}，吸引到店體驗並促進後續療程消費。`},
+  "異業合作":{eg:"合作店家、企業",who:"合作單位的客戶",text:(a,g,w)=>`與「${a}」異業合作，透過合作通路發放${g}給${w}，擴大品牌曝光並開發新客來源。`},
+  "其他":{eg:"員工福利、公益",who:"貴賓",text:(a,g,w,x)=>`因應「${a}」${x||""}需求，發放${g}給${w}，邀請到店體驗美加醫美服務。`}};
+const useOf=()=>USE_TYPES[S.useType]||USE_TYPES["其他"], useWho=()=>S.who||useOf().who;
+const useText=(a,g)=>useOf().text(a,g,useWho(),String({"大使拓圈":S.useAmb,"股東／貴賓回饋":S.useSh}[S.useType]??S.useNote??"").trim(),String((S.useType==="大使拓圈"?S.useAmbNo:S.useShNo)||"").trim().replace(/^(無|沒有)$/,"")).replace(/活動」活動/,"活動」");
+// 在題目裡改用途、大使、對象時，目的重新寫一次
+function reUse(){ if(!S.act) S.act=String(S.subject||"").replace(/_申請開卷$/,"").replace(/(發放)?(好禮)?[二三]選一.*$|貴賓券.*$/,""); S.purpose=""; autoWrite(); mFill(); }
+function autoWrite(){
+  const a=String(S.act||"").trim(), v=VTYPES[S.vType], q=Number(S.qty)||0, r=Number(S.rate)||0;
+  const goal=[q?`本次申請 ${q} 張`:"", r?`預估到店率 ${r}%`+(q?`，約 ${Math.round(q*r/100)} 人到店`:""):""].filter(Boolean).join("，");
+  const next=a?{subject:a+(v?v.subject:"貴賓券")+"_申請開卷", khName:a+(v?v.khName:"貴賓券"),
+    purpose:useText(a,(v?v.purpose:"貴賓")+"券")+(goal?"\n"+goal+"。":"")}:{subject:"",khName:"",purpose:""};
+  const auto=S.auto||{};
+  Object.keys(next).forEach(k=>{ const c=S[k]||""; if(!c||c===auto[k]||c===next[k]){ S[k]=next[k]; auto[k]=next[k]; $(k).value=next[k]; } });
+  S.auto=auto; S._example=false; mSave(); mRender();
+}
+["act","qty","rate"].forEach(id=>$(id).addEventListener("input",autoWrite));
+document.querySelectorAll('input[name="m_vType"]').forEach(r=>r.addEventListener("change",autoWrite));
+$("useTypes").append(...Object.keys(USE_TYPES).map(n=>{ const r=h("input",{type:"radio",name:"m_useType",value:n}); r.onchange=()=>{ S.useType=n; autoWrite(); }; return h("label",null,r,n); }));
+$("serialEnd").onclick=()=>{
+  const m=S.khSerial.trim().match(/^([A-Za-z]{2,5})(\d{3,8})$/), q=Number(S.qty);
+  if(!m||!(q>0)){ toast("請先填數量，券別序號只填起號，例：MSF32001",true); return; }
+  const p=m[1].toUpperCase(), end=String(Number(m[2])+q-1).padStart(m[2].length,"0");
+  S.khSerial=$("khSerial").value=p+m[2]+"-"+p+end; mSave(); mRender(); toast("共 "+q+" 張，迄號 "+p+end+"，請核對");
+  $("khSerial").dispatchEvent(new Event("change",{bubbles:true}));
+};
+
+// ===== 簽呈：選類型先列好要寫的項目 =====
+const G_KINDS={
+  "設備採購":["品名與規格：","數量：","使用單位與用途：","廠商與報價：","預算來源："],
+  "活動舉辦":["活動名稱：","日期與地點：","參加對象與人數：","活動內容：","預估費用："],
+  "費用申請":["費用項目：","金額：","付款對象：","付款時間："],
+  "文件用印":["文件名稱：","合作對象：","份數：","用印原因："],
+  "其他":["時間：","對象：","內容與做法：","費用："]};
+$("gKinds").append(...Object.keys(G_KINDS).map(n=>{ const r=h("input",{type:"radio",name:"g_kind",value:n}); r.onchange=()=>{
+  G.kind=n; const o=G_KINDS[n].map((x,i)=>(i+1)+". "+x).join("\n");
+  if(!G.detail.trim()||G.detail===G.autoDetail) G.detail=G.autoDetail=o;
+  if(n==="文件用印") G.seal="yes";
+  store("memo-draft",G); gFill(); }; return h("label",null,r,n); }));
+G_RADIO.push("kind"); gFill(); mFill();
+// ===== 最近做過的：下載 PDF 時記在這台電腦，可以再用一次，不用重填 =====
+const RECENT={meijia:["貴賓券申請書",()=>S,x=>x.subject],memo:["簽呈",()=>G,x=>x.subject],stamp:["用印申請單",()=>U,x=>x.use]};
+const getLS=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } };
+function saveRecent(f=view()){
+  const r=RECENT[f]; if(!r) return;
+  const data=structuredClone(r[1]()), title=String(r[2](data)||"未命名").replace(/_申請開卷$/,"");
+  store("recent-forms",[{f,title,at:iso(new Date()),data},...getLS("recent-forms",[]).filter(x=>!(x.f===f&&x.title===title))].slice(0,12)); drawRecent();
+  if(f==="stamp"&&has(data.unit)&&has(data.company)){ const m=getLS("unit-companies",{}); m[data.unit]=[data.company,...(m[data.unit]||[]).filter(x=>x!==data.company)].slice(0,8); store("unit-companies",m); }   // 每個單位各自記住用過的公司
+}
+function nextNo(){ const d=iso(new Date()).replace(/-/g,""); const n=getLS("recent-forms",[]).filter(x=>x.f==="memo").map(x=>String(x.data.no||"").match(new RegExp("^"+d+"_(\\d+)$"))).filter(Boolean).map(m=>+m[1]); return d+"_"+String(Math.max(0,...n)+1).padStart(3,"0"); }
+function reuse(x){
+  const d=structuredClone(x.data), now=iso(new Date());
+  if(x.f==="meijia"){ if(signed) $("mSignedClear").click();
+    S=Object.assign(M_NEW(),d,{date:now,khSerial:"",gmPass:"",gmType:"",deadlines:(d.deadlines||[]).filter(v=>v>=now)}); if(!S.deadlines.length) S.deadlines=[""]; mSave(); mFill(); }
+  else if(x.f==="memo"){ G=Object.assign(G_NEW(),d,{no:nextNo(),due:""}); store("memo-draft",G); gFill(); }
+  else { U=Object.assign(U_NEW(),d,{date:now}); store("stamp-draft",U); uFill(); }
+  location.hash="#"+x.f; toast("已帶入上次內容，日期、期限和券號請再確認");
+}
+function drawRecent(){
+  const all=getLS("recent-forms",[]); $("recent").hidden=!all.length;
+  $("recentList").replaceChildren(...all.map(x=>{
+    const go=h("button",{type:"button"},"再用一次"), del=h("button",{type:"button","aria-label":"刪除 "+x.title},"刪除");
+    go.onclick=()=>reuse(x); del.onclick=()=>{ store("recent-forms",all.filter(y=>y!==x)); drawRecent(); };
+    return h("li",null,h("div",null,h("strong",null,x.title),h("small",null,RECENT[x.f][0]+"　"+x.at.replace(/-/g,"/"))),go,del); }));
+}
+// 單位、姓名填過一次，其他表單自動帶入（只填空白欄位）
+function rememberMe(e){ const k={unitSel:"unit",unitOther:"unit",u_unit:"unit",applicant:"name",g_signer:"name",u_signer:"name"}[e.target.id], v=String(e.target.value||"").trim();
+  if(k&&v&&v!=="__other"){ store("me-info",Object.assign(getLS("me-info",{}),{[k]:v})); } }
+function fillMe(){ const m=getLS("me-info",{}), v=view();
+  if(v==="meijia"&&((m.unit&&!S.unit)||(m.name&&!S.applicant))){ S.unit=S.unit||m.unit||""; S.applicant=S.applicant||m.name||""; mSave(); mFill(); }
+  if(v==="memo"&&m.name&&!G.signer){ G.signer=m.name; store("memo-draft",G); gFill(); }
+  if(v==="stamp"&&((m.unit&&!U.unit)||(m.name&&!U.signer))){ U.unit=U.unit||m.unit||""; U.signer=U.signer||m.name||""; store("stamp-draft",U); uFill(); } }
+["viewM","viewG","viewU"].forEach(id=>$(id).addEventListener("change",rememberMe));
+window.addEventListener("hashchange",fillMe);
+document.querySelectorAll(".pick").forEach(p=>{ const s=document.querySelector(`.tabs a[href="${p.getAttribute("href")}"] svg`); if(s) p.prepend(s.cloneNode(true)); });
+$("tabH").closest(".tabs").after($("loadSignedBtn"));
+// 一句話裡的選單，和各列右邊顯示的目前內容
+$("uSel").append(...Object.keys(USE_TYPES).map(n=>h("option",{value:n},n)));
+[["vSel","m_vType"],["uSel","m_useType"]].forEach(([id,name])=>{ $(id).onchange=e=>{ [...document.getElementsByName(name)].find(r=>r.value===e.target.value)?.click(); }; });
+function syncForm(){
+  const o0=$("unitSel").options[0]; if(o0&&!o0.value) o0.textContent="選單位";
+  $("vSel").value=VTYPES[S.vType]?S.vType:"custom"; $("uSel").value=USE_TYPES[S.useType]?S.useType:"其他";
+  $("sumText").textContent=has(S.subject)?S.subject:"填好活動名稱就會自動寫";
+  $("sumSrc").textContent=[S.source,S.ambassador].filter(has).join("、")||"留空";
+  $("sumSet").textContent=[[S.stPhysical&&"實體券",S.stLine&&"LINE@優惠券",S.stOther&&(S.styleOther||"其他")].filter(Boolean).join("、"),S.branches,S.brand].filter(has).join("，");
+  $("sumRule").textContent=S.rules.split("\n").filter(has).length+" 條"+(has(S.extra)?"，有附註":"");
+  $("sumGm").textContent=[{pass:"通過",fail:"未通過"}[S.gmPass],{generic:"通用貴賓券",custom:"客製貴賓券"}[S.gmType]].filter(Boolean).join("，")||"留空，由總經理填";
+  [["unitSel",S.unit],["applicant",S.applicant],["act",S.act||S.subject],["qty",S.qty]].forEach(([id,x])=>$(id).classList.toggle("need",!has(x)));
+  $("deadlines").querySelectorAll("input").forEach(x=>x.classList.toggle("need",!x.value));
+}
+new MutationObserver(syncForm).observe($("paper"),{childList:true}); syncForm();
+const syncNo=()=>{ $("sumNo").textContent=G.no+"，"+G.conf; }; new MutationObserver(syncNo).observe($("gPaper"),{childList:true}); syncNo();
+["clearBtn","gClear","uClear"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(fillMe,0)));
+// 按 Enter 跳到下一個還沒填的空格；都填好就跳到下載
+document.querySelector(".sentence").addEventListener("keydown",e=>{ if(e.key!=="Enter"||e.isComposing||!e.target.matches("input")) return; e.preventDefault();
+  const n=[...document.querySelectorAll(".sentence .need")].find(x=>x!==e.target); (n||document.querySelector("#viewM .sendcheck .primary")).focus(); });
+// 首頁：打活動名稱直接開始；原本填到一半的會先收進「最近做過的」
+$("homeForm").onsubmit=e=>{ e.preventDefault(); const a=$("homeAct").value.trim();
+  if(a){ if(has(S.subject)&&S.act!==a) saveRecent("meijia"); if(signed) $("mSignedClear").click();
+    S=Object.assign(M_NEW(),{brand:S.brand,unit:S.unit,applicant:S.applicant,act:a,step:"vType"}); mFill(); autoWrite(); $("homeAct").value=""; }
+  location.hash="#meijia";  };
+$("homeFind").onsubmit=e=>{ e.preventDefault(); const q=$("homeSq").value.trim(); location.hash="#search"; if(q){ $("sq").value=q; $("sqForm").requestSubmit(); } };
+function drawDraft(){ const d=$("homeDraft"); d.hidden=!has(S.subject); d.textContent="接著填上次的："+S.subject.replace(/_申請開卷$/,""); }
+window.addEventListener("hashchange",()=>{ drawDraft(); scrollTo(0,0); });
+drawRecent(); fillMe(); drawDraft();
+// ===== 一次一題：點一下就到下一題，答完直接下載 =====
+const FULL_NAME=/(公司|診所|醫院|協會|基金會|事務所|企業社|工作室|商行|行號|營業所|\))$/;
+function askFlow(viewId, o){
+  const v=$(viewId), col=v.querySelector(".col"), box=h("div",{class:"q"}), adv=h("details",{class:"adv"},h("summary",null,"要改其他細項，點這裡"));
+  [...col.children].forEach(c=>{ if(!c.matches("details.card,.done")) adv.append(c); });
+  col.prepend(box); const firstCard=col.querySelector(":scope>details.card"); firstCard?firstCard.before(adv):col.append(adv);
+  let drawn=null, data=null, editing=false, err="";
+  const stash=h("div",{hidden:""}); col.append(stash); const park=()=>{ if(o.ai) stash.append($(o.ai+"Stop"),$(o.ai+"Out")); };
+  const steps=()=>o.steps().filter(s=>!s.show||s.show());
+  const first=()=>(steps().find(s=>!(s.skip&&has(s.get())))||steps()[0]).k;
+  const cur=()=>{ const s=o.data().step; return s==="done"||steps().some(x=>x.k===s) ? s : (o.started()?"done":first()); };
+  const put=k=>{ o.data().step=k; o.save(); draw(true); scrollTo(0,0); };
+  const next=k=>{ if(editing){ const f=steps().find(x=>x.after===k&&!has(x.get())); if(f) return put(f.k); editing=false; return put("done"); }
+    const a=steps(); let i=a.findIndex(s=>s.k===k)+1; while(i<a.length&&a[i].skip&&has(a[i].get())) i++; put(i<a.length?a[i].k:"done"); };
+  function finish(){
+    const a=o.steps().filter(s=>(!s.show||s.show())&&s.label), miss=a.filter(s=>!s.free&&!has(s.get()));
+    const main=h("button",{class:"primary dlbig",type:"button"},miss.length?"還差 "+miss.length+" 項，繼續填":"下載 PDF");
+    main.onclick=()=>{ if(miss.length){ editing=miss.length===1; put(miss[0].k); } else $("pdfBtn").click(); };
+    const again=h("button",{type:"button",class:"again"},"再開一張新的"); again.onclick=()=>{ o.fresh(); editing=false; drawn=null; put(steps().find(s=>!(s.skip&&has(s.get()))).k); };
+    const note=o.note?.();
+    return h("div",{class:"fin"},h("h2",null,miss.length?"快好了":"填好了"),h("p",null,miss.length?"把紅字的補完就可以下載。":o.after),main,note?h("p",{class:"note"},note):null,
+      h("ul",null,a.map(s=>{ const val=has(s.get())?(s.text?s.text():s.get()):(s.free?"留空":"還沒填"); const b=h("button",{type:"button",class:!s.free&&!has(s.get())?"miss":""},h("span",null,s.label),h("b",null,val),h("i",null,"改")); b.onclick=()=>{ editing=true; put(s.k); }; return h("li",null,b); })),again);
+  }
+  function question(s){
+    const a=steps().filter(x=>!x.auto||x.k===s.k), i=a.findIndex(x=>x.k===s.k), out=[h("div",{class:"prog"},h("i",{style:`width:${Math.round((i+1)/a.length*100)}%`})),h("p",{class:"no"},editing?"修改這一項":`第 ${i+1} 題，共 ${a.length} 題`),h("h2",null,s.q),h("p",{class:"sub"},s.sub||"")];
+    const nav=h("div",{class:"nav"}), msg=h("p",{class:"err",role:"alert"},err); err=""; let inp=null;
+    if(s.opts){ const opts=s.opts(); out.push(h("div",{class:"opts"+(opts.some(x=>x.img)||s.wide?" pics":"")},opts.map(x=>{ const on=s.multi?s.get().includes(x.v):String(s.get())===String(x.v);
+      const b=h("button",{type:"button","aria-pressed":String(on)},x.img?h("img",{src:x.img,alt:""}):null,x.t||x.v,x.s?h("small",null,x.s):null);
+      b.onclick=()=>{ if(s.multi){ const l=s.get(), y=l.includes(x.v)?l.filter(z=>z!==x.v):[...l,x.v]; s.set(y); b.setAttribute("aria-pressed",String(y.includes(x.v))); msg.textContent=""; } else { s.set(x.v); next(s.k); } }; return b; }))); }
+    if(s.type){ inp=h(s.type==="area"?"textarea":"input",Object.assign({class:"big","aria-label":s.q,placeholder:s.ph||"",autocomplete:"off"},s.type==="area"?{rows:s.rows||3}:{type:s.type},s.list?{list:s.list}:{},s.type==="number"?{min:1,inputmode:"numeric"}:{}));
+      const c=s.get(); inp.value=s.opts&&s.opts().some(x=>String(x.v)===String(c))&&s.type!=="date"?"":(c||""); out.push(inp); }
+    let pair=null;
+    if(s.pair){ pair=s.pair.map(p=>[p,h("input",{class:"big",type:"text",placeholder:p.ph||"",autocomplete:"off","aria-label":p.label,...(p.list?{list:p.list}:{})})]); pair.forEach(([p,e])=>e.value=o.data()[p.key]||"");
+      const chips=(p,e)=>{ if(!p.picks?.length) return null; const bs=p.picks.map(([t,v])=>{ const b=h("button",{type:"button"},t); b.onclick=()=>{ e.value=e.value===v?"":v; e.dispatchEvent(new Event("input",{bubbles:true})); }; return [b,v]; }), mark=()=>bs.forEach(([b,v])=>b.setAttribute("aria-pressed",String(e.value===v))); e.addEventListener("input",mark); mark(); const row=h("div",{class:"opts"},bs.map(x=>x[0]));
+        if(p.when){ const src=pair[0][1], vis=()=>{ row.hidden=src.value!==p.when; if(row.hidden&&p.picks.some(x=>x[1]===e.value)){ e.value=""; e.dispatchEvent(new Event("input",{bubbles:true})); } }; src.addEventListener("input",vis); row.hidden=src.value!==p.when; }   // 只有特定來源才出現的按鈕
+        return row; };
+      out.push(h("div",{class:"pair"+(s.stack?" stack":"")},pair.map(([p,e])=>h("div",null,h("span",null,p.label),chips(p,e),e))));
+      pair.forEach(([,e],n)=>e.addEventListener("keydown",ev=>{ if(ev.key==="Enter"&&!ev.isComposing){ ev.preventDefault(); n+1<pair.length?pair[n+1][1].focus():ok(); } }));
+      if(!s.stack) setTimeout(()=>{ if(!v.hidden) pair[0][1].focus({preventScroll:true}); },30); }
+    let warned="", hits=()=>[];
+    if(s.find){   // 選項很多：打一兩個字就篩出全名，用過的排前面
+      const list=h("div",{class:"opts pics found"}), key=x=>x.replace(/台/g,"臺").toLowerCase(); out.push(list);
+      hits=()=>inp.value.trim()?s.find().filter(x=>key(x+" "+(s.info?.(x)||"")).includes(key(inp.value.trim()))):s.first();
+      const show=()=>{ const hit=hits(); msg.textContent="";
+        list.replaceChildren(...hit.slice(0,16).map(x=>{ const b=h("button",{type:"button","aria-pressed":String(x===s.get())},x,s.info?.(x)?h("small",null,s.info(x)):null); b.onclick=()=>{ s.set(x); next(s.k); }; return b; }));
+        const more=hit.length>16?"還有 "+(hit.length-16)+" 家，多打一個字就會變少":inp.value.trim()&&!hit.length&&!s.own?"清單裡沒有這家，請打登記全名":""; if(more) list.append(h("p",{class:"more"},more)); };
+      if(FULL_NAME.test(inp.value)) inp.value="";
+      inp.addEventListener("input",show); show();
+    }
+    const ok=()=>{ let val=inp?inp.value.trim():"";
+      if(pair){ const bad=pair.find(([p,e])=>!p.opt&&!e.value.trim()); if(bad){ msg.textContent="還沒填"+bad[0].label+"。"; bad[1].focus(); return; } s.set(Object.fromEntries(pair.map(([p,e])=>[p.key,/No$/.test(p.key)?e.value.trim().toUpperCase():e.value.trim()]))); next(s.k); return; }
+      if(s.find){ const hit=hits(); if(!val) val=s.get(); else if(hit.length===1&&!FULL_NAME.test(val)&&OUR_COMPANIES.length) val=hit[0];
+        else if(!hit.includes(val)&&!FULL_NAME.test(val)&&warned!==val){ warned=val; msg.textContent=`「${val}」不是全名。${hit.length?"請點上面的公司。":"請打登記全名。"}確定要這樣寫，就再按一次。`; return; } }
+      if(inp&&(val||!s.opts)) s.set(val); if(!s.free&&!has(s.get())){ msg.textContent=s.multi?"請至少點一個。":"這題要填一下。"; inp?.focus(); return; } next(s.k); };
+    if(s.ai){ const g=h("button",{class:s.aiFirst?"primary":"alt",type:"button"},s.aiText); g.onclick=()=>{ $(s.ai+"Brief").value=inp.value; $(s.ai+"Go").click(); };
+      const n=h("button",{class:s.aiFirst?"alt":"primary",type:"button"},s.aiFirst?"我自己寫":"下一題"); n.onclick=s.aiFirst?()=>{ s.self(inp.value.trim()); next(s.k); }:ok; s.aiFirst?nav.append(g,n):nav.append(n,g); }
+    else if(!s.opts||s.type||s.multi||s.pair) nav.append(Object.assign(h("button",{class:"primary",type:"button"},editing?"改好了":"下一題"),{onclick:ok}));
+    if(s.free) nav.append(Object.assign(h("button",{type:"button",class:"alt"},s.freeText||"先留空"),{onclick:()=>{ s.set(s.multi?[]:""); next(s.k); }}));
+    if(editing||i>0) nav.append(Object.assign(h("button",{type:"button",class:"quiet"},editing?"不改了":"上一題"),{onclick:()=>{ if(editing){ editing=false; put("done"); } else put(a[i-1].k); }}));
+    inp?.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.isComposing&&(s.type!=="area"||(s.ai&&!s.aiFirst))){ e.preventDefault(); ok(); } });
+    out.push(msg,nav); if(s.foot) out.push(s.foot(pair)); if(s.ai) out.push($(s.ai+"Stop"),$(s.ai+"Out"));
+    setTimeout(()=>{ if(inp&&!v.hidden&&(!s.opts||matchMedia("(min-width:821px)").matches)) inp.focus({preventScroll:true}); },30);
+    return out;
+  }
+  function draw(force){
+    if(!o.data().step) o.data().step=o.started()?"done":first();
+    const k=cur(), same=k===drawn&&o.data()===data; if(same&&!force&&k!=="done") return; if(o.data()!==data&&!force) editing=false;
+    drawn=k; data=o.data(); v.classList.toggle("asking",k!=="done");
+    park(); if(k==="done") box.replaceChildren(finish()); else box.replaceChildren(...question(steps().find(s=>s.k===k)));
+  }
+  new MutationObserver(()=>draw()).observe(v.querySelector(".paper"),{childList:true});
+  if(o.ai) new MutationObserver(()=>{ if(/^AI (暫時無法|使用太頻繁)/.test($(o.ai+"Out").textContent)){ const b=$(o.ai+"Brief").value; $(o.ai+"Out").textContent=o.busy; if(o.onBusy?.(b)) put(o.steps()[1].k); return; }
+    if($(o.ai+"Out").textContent.startsWith("已填入")&&cur()!=="done"){ editing=false; const a=o.steps().filter(s=>s.k!=="ask"&&(!s.show||s.show())&&!s.free&&!has(s.get())); o.onAI?.(); put(o.afterAI||(a.length?a[0].k:"done")); } }).observe($(o.ai+"Out"),{childList:true,characterData:true,subtree:true});
+  window.addEventListener("hashchange",()=>draw(true)); draw(true);
+}
+const fireField=(id,val)=>{ const e=$(id); e.value=val; e.dispatchEvent(new Event("input",{bubbles:true})); e.dispatchEvent(new Event("change",{bubbles:true})); };
+const setName=n=>{ if(n) store("me-info",Object.assign(getLS("me-info",{}),{name:n})); }, setUnit=u=>{ if(u) store("me-info",Object.assign(getLS("me-info",{}),{unit:u})); };
+const unitOpts=()=>[...BRAND_UNITS["美加診所"],...ALL_UNITS.filter(u=>!BRAND_UNITS["美加診所"].includes(u)&&u!=="康博小總部")].map(v=>({v}));
+const dayAfter=n=>{ const d=new Date(); d.setDate(d.getDate()+n); return iso(d); };
+const monthEnd=n=>{ const d=new Date(); return iso(new Date(d.getFullYear(),d.getMonth()+n+1,0)); };
+const nice=v=>v?v.split("-").map(Number).join("/"):"";
+const endOpts=()=>{ const y=new Date().getFullYear(), now=iso(new Date()); return [y+"-06-30",y+"-12-31",(y+1)+"-06-30",(y+1)+"-12-31"].filter(x=>x>dayAfter(20)).slice(0,3).map(v=>({v,t:nice(v)})); };
+const aiNote=id=>$(id).textContent.startsWith("已填入表單。\n")?"AI 提醒你：\n"+$(id).textContent.split("\n").slice(1).join("\n"):"";
+
+// AI 忙線時的備案：直接從句子裡抓活動名稱、張數、券種、期限
+function readBrief(b){
+  const q=b.match(/(\d[\d,]*)\s*張/), y=b.match(/(20\d\d|1[12]\d)\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})/), m=!y&&b.match(/(?:^|[^\d\/])(\d{1,2})\s*[\/月]\s*(\d{1,2})(?!\d)/);
+  const p=n=>String(n).padStart(2,"0"), now=iso(new Date()); let d="";
+  if(y) d=(+y[1]<1000?+y[1]+1911:+y[1])+"-"+p(y[2])+"-"+p(y[3]); else if(m){ const Y=new Date().getFullYear(); d=Y+"-"+p(m[1])+"-"+p(m[2]); if(d<now) d=(Y+1)+"-"+p(m[1])+"-"+p(m[2]); }
+  const name=b.split(/[，,。；;\n]|要發|發放|發\s*\d|申請|\d[\d,]*\s*張/)[0].trim(); if(!name) return false;
+  if(/三選一/.test(b)&&!/1990|特殊/.test(b)) applyVType("three"); else if(/990/.test(b)&&!/1990/.test(b)&&/二選一/.test(b)){ if(XFJ) applyVType("two990"); else { S.vType="custom"; S.khContent=""; } }
+  if(q) S.qty=q[1].replace(/,/g,""); if(d&&isoOk(d)) S.deadlines=[d];
+  S.act=name; S.subject=S.khName=S.purpose=""; mFill(); autoWrite(); toast("AI 忙線中，已先幫你抓到看得懂的，接著點就好"); return true;
+}
+askFlow("viewM",{ai:"ai",busy:"AI 現在忙線。只留活動名稱，按「下一題」用點的也很快。",onBusy:readBrief,onAI:()=>{ S.act=""; S.auto={}; mSave(); mFill(); },data:()=>S,save:mSave,started:()=>has(S.subject),after:"看一下右邊，沒問題就下載，給主管簽名後傳給承辦人。",note:()=>aiNote("aiOut"),
+  fresh:()=>{ if(has(S.subject)) saveRecent("meijia"); if(signed) $("mSignedClear").click(); $("aiOut").textContent=""; S=Object.assign(M_NEW(),{brand:S.brand,unit:S.unit,applicant:S.applicant}); mSave(); mFill(); },
+  steps:()=>[
+    {k:"ask",label:"活動",q:"這次是什麼活動？",sub:"打活動名稱就好。想一次講完也可以，讓 AI 全部幫你填。",type:"area",ph:"例：美加X高爾夫嘉年華",ai:"ai",aiText:"AI 全部幫我填",get:()=>S.act||S.subject.replace(/_申請開卷$/,""),set:x=>{ x=x.replace(/\s*\n\s*/g," "); if(!S.act){ if(x===S.subject.replace(/_申請開卷$/,"")) return; S.subject=S.khName=S.purpose=""; } fireField("act",x); }},
+    {k:"vType",label:"券種",q:"要發哪一種券？",opts:()=>[{v:"three",t:"好禮三選一",img:"voucher-mj-three.jpg",s:"煥膚光療、保濕導入、針劑"},{v:"two990",t:"好禮二選一 990（信富家）",img:"voucher-mj-990.jpg",s:"素顏光療、全方位護膚"},{v:"custom",t:"客製券",s:"下一題再寫內容"}].filter(x=>x.v==="custom"||VTYPES[x.v]),get:()=>VTYPES[S.vType]?S.vType:"custom",text:()=>VTYPES[S.vType]?{three:"好禮三選一",two990:"好禮二選一 990（信富家）"}[S.vType]:"客製券",set:x=>{ if(x!==S.vType){ if(x==="custom") S.khContent=""; [...document.getElementsByName("m_vType")].find(r=>r.value===x).click(); } }},
+    {k:"custom",label:"券的內容",show:()=>!VTYPES[S.vType],q:"券上可以選什麼？",type:"area",ph:"例：好禮二選一(A.皮秒雷射1堂 B.肉毒1區)",get:()=>S.khContent,set:x=>{ S.khContent=x; mSave(); mFill(); }},
+    {k:"use",label:"用途",q:"這批券要用在哪裡？",sub:"點一個，申請目的會自動寫好。",opts:()=>Object.entries(USE_TYPES).map(([v,u])=>({v,s:u.eg})),get:()=>USE_TYPES[S.useType]?S.useType:"其他",set:x=>{ if(x!==S.useType){ S.useType=x; S.who=""; if(S.ambAuto&&S.ambassador===S.ambAuto) S.ambassador=""; S.ambAuto=""; if(!has(S.source)||S.source===S.srcAuto) S.source=S.srcAuto={"大使拓圈":"大使","異業合作":"異業合作","股東／貴賓回饋":"股東介紹"}[x]||""; reUse(); } else autoWrite(); }},
+    {k:"amb",after:"use",label:"大使",show:()=>S.useType==="大使拓圈",q:"是哪一位大使？",sub:"姓名和編號都會寫進申請目的。沒有編號就填「無」。",pair:[
+      {label:"大使姓名",ph:"例：王小明",key:"useAmb"},{label:"大使編號",ph:"照大使名單上的編號填",key:"useAmbNo"}],get:()=>has(S.useAmb)&&has(S.useAmbNo)?S.useAmb:"",text:()=>S.useAmb+"　編號 "+S.useAmbNo,set:x=>{ Object.assign(S,x); if(!has(S.ambassador)||S.ambassador===S.ambAuto) S.ambassador=S.ambAuto=S.useAmb+S.useAmbNo.replace(/^(無|沒有)$/,""); reUse(); }},
+    {k:"sh",after:"use",label:"股東",show:()=>S.useType==="股東／貴賓回饋",free:true,freeText:"不是給特定股東",q:"是哪一位股東？",sub:"姓名和編號都會寫進申請目的。沒有編號就填「無」。",pair:[
+      {label:"股東姓名",ph:"例：王小明",key:"useSh"},{label:"股東編號",ph:"照股東名單上的編號填",key:"useShNo"}],get:()=>S.useSh,text:()=>S.useSh+"　編號 "+(S.useShNo||"還沒填"),set:x=>{ Object.assign(S,x||{useSh:"",useShNo:""}); reUse(); }},
+    {k:"note",after:"use",label:"其他用途",show:()=>!USE_TYPES[S.useType]||S.useType==="其他",q:"是什麼用途？",sub:"會寫進申請目的。",type:"text",ph:"例：員工福利、公益活動",get:()=>S.useNote,set:x=>{ S.useNote=x; reUse(); }},
+    {k:"who",label:"發給誰",auto:true,skip:true,show:()=>!(S.useType==="股東／貴賓回饋"&&has(S.useSh)),q:"這批券要發給誰？",sub:"會寫進申請目的。",type:"text",get:useWho,set:x=>{ S.who=x; reUse(); }},
+    {k:"qty",label:"張數",q:"要幾張？",sub:"點一個，或自己打數字。",opts:()=>[50,100,200,300,500,1000].map(v=>({v,t:v+" 張"})),type:"number",ph:"其他張數",get:()=>S.qty,text:()=>S.qty+" 張",set:x=>fireField("qty",x)},
+    {k:"dl",label:"期限",q:"這批券用到什麼時候？",sub:"點一個，或自己選日期。",opts:endOpts,type:"date",get:()=>S.deadlines.filter(Boolean)[0]||"",text:()=>S.deadlines.filter(Boolean).map(nice).join("、"),set:x=>{ S.deadlines=[x]; mSave(); mDeadlines(); mRender(); }},
+    {k:"hint",label:"來源、大使",free:true,freeText:"不清楚，先留空",stack:true,q:"來源和大使要寫什麼？",sub:"會印在使用規則裡的「商品提示」那一行。",
+      pair:[{label:"來源",ph:"其他來源，自己打",key:"source",opt:true,picks:[["大使","大使"],["線下活動","線下通路活動"],["異業合作","異業合作"],["股東介紹","股東介紹"]]},{label:"大使",ph:"姓名＋編號，沒有就空著",key:"ambassador",opt:true,picks:XFJ?[["信富家異業合作","信富家異業合作"]]:[],when:"線下通路活動"}],
+      get:()=>has(S.source)||has(S.ambassador)?(S.source||"")+"|"+(S.ambassador||""):"",text:()=>[S.source,ambFmt(S.ambassador)].filter(has).join("、"),
+      set:x=>{ if(typeof x==="string"){ const [a,b]=x.split("|"); x={source:a||"",ambassador:b||""}; } Object.assign(S,x); mSave(); mFill(); },
+      foot:pair=>{ const p=h("p"), box=h("div",{class:"rules"},h("strong",null,"使用規則會印成這樣"),p), show=()=>{ const o=[S.source,S.ambassador]; S.source=pair[0][1].value; S.ambassador=pair[1][1].value; p.textContent=ruleLines().join("\n"); [S.source,S.ambassador]=o; };
+        pair.forEach(([,e])=>e.addEventListener("input",show)); show(); return box; }},
+    {k:"purpose",label:"申請目的",auto:true,skip:true,q:"申請目的與預估目標",sub:"已經自動寫好，要補場次或券號就加在下面。",type:"area",rows:6,get:()=>S.purpose,set:x=>{ S.purpose=x; mSave(); mFill(); }},
+    {k:"rules",label:"使用規則",auto:true,skip:true,q:"使用規則",sub:"一行寫一條。商品提示和期限會自動加在最後，不用寫。",type:"area",rows:8,get:()=>S.rules,text:()=>ruleLines().join("\n"),set:x=>{ S.rules=x; mSave(); mFill(); }},
+    {k:"unit",label:"單位",skip:true,q:"你是哪個單位？",sub:"只問這一次，之後會記得。",opts:unitOpts,type:"text",ph:"清單沒有的話，打在這裡",get:()=>S.unit,set:x=>{ S.unit=x; setUnit(x); mSave(); mFill(); }},
+    {k:"name",label:"申請人",skip:true,free:true,freeText:"留空，印出來再簽",q:"你的名字？",sub:"只問這一次，之後會記得。",type:"text",list:"applicantList",ph:"姓名",get:()=>S.applicant,set:x=>{ S.applicant=x; setName(x); mSave(); mFill(); }}
+  ]});
+
+const gKeep=()=>{ store("memo-draft",G); gFill(); };
+askFlow("viewG",{ai:"gAi",busy:"AI 現在忙線，請等一分鐘再按一次，或按「我自己寫」。",afterAI:"type",data:()=>G,save:()=>store("memo-draft",G),started:()=>has(G.subject),after:"看一下右邊，金額和日期沒問題就下載，給主管簽名。",note:()=>aiNote("gAiOut"),
+  fresh:()=>{ if(has(G.subject)) saveRecent("memo"); $("gAiOut").textContent=""; G=Object.assign(G_NEW(),{type:G.type,signer:G.signer,no:nextNo()}); gKeep(); },
+  steps:()=>[
+    {k:"ask",q:"你想申請什麼？",sub:"用平常講話的方式打就好，AI 會寫成正式簽呈。",type:"area",ph:"例：1月要在向上店辦會員感謝茶會，預計30人，餐點費用約2萬元",ai:"gAi",aiFirst:true,aiText:"AI 幫我寫",get:()=>"",set:()=>{},self:x=>{ G.self=true; if(x&&!G.subject) G.subject=x; gKeep(); }},
+    {k:"subject",label:"主旨",show:()=>G.self||has(G.subject),q:"希望主管同意什麼事？",sub:"一兩句話就好。",type:"area",get:()=>G.subject,set:x=>{ G.subject=x; gKeep(); }},
+    {k:"reason",label:"原因",show:()=>G.self||has(G.subject),q:"為什麼需要？",type:"area",get:()=>G.reason,set:x=>{ G.reason=x; gKeep(); }},
+    {k:"detail",label:"說明",show:()=>G.self||has(G.subject),q:"打算怎麼做？",sub:"時間、對象、地點、費用，一行寫一項。",type:"area",get:()=>G.detail,set:x=>{ G.detail=x; gKeep(); }},
+    {k:"type",label:"種類",q:"這是哪一種簽呈？",opts:()=>[{v:"總部簽呈"},{v:"事業處簽呈",s:"多一欄事業處總經理"}],get:()=>G.type,set:x=>{ G.type=x; gKeep(); }},
+    {k:"due",label:"完成期限",q:"什麼時候要完成？",sub:"點一個，或自己選日期。",opts:()=>[{v:dayAfter(7),t:"一週內",s:nice(dayAfter(7))},{v:dayAfter(14),t:"兩週內",s:nice(dayAfter(14))},{v:monthEnd(1),t:"下個月底",s:nice(monthEnd(1))}],type:"date",get:()=>G.due,text:()=>nice(G.due),set:x=>{ G.due=x; gKeep(); }},
+    {k:"seal",label:"用印",q:"有文件要蓋公司章嗎？",opts:()=>[{v:"no",t:"不用"},{v:"yes",t:"要",s:"還要附一張用印申請單"}],get:()=>G.seal,text:()=>G.seal==="yes"?"要，請另外填用印申請單":"不用",set:x=>{ G.seal=x; gKeep(); }},
+    {k:"att",label:"附件",free:true,freeText:"沒有附件",q:"有附件嗎？",type:"text",ph:"例：報價單",get:()=>G.att1,set:x=>{ G.att1=x; gKeep(); }},
+    {k:"name",label:"申請人",skip:true,free:true,freeText:"留空，印出來再簽",q:"你的名字？",sub:"只問這一次，之後會記得。",type:"text",ph:"姓名",get:()=>G.signer,set:x=>{ G.signer=x; setName(x); gKeep(); }}
+  ]});
+
+// 我們自己的公司（登記全名），用印申請單直接點選；要增減改這裡
+// [單位（多個用、隔開）, 分院, 公司全名, 統一編號]
+const COMPANIES=[
+  ["信富家、好的行銷、美加小總部","美加總公司","美加健康事業股份有限公司","45041224"],
+  ["台北仁愛","仁愛診所","美加仁愛美學股份有限公司","50860980"],
+  ["台北仁愛","仁愛診所","美麗加分有限公司","85017431"],
+  ["桃園中正","桃園診所","桃園美加生醫股份有限公司","69462316"],
+  ["桃園中正","桃園診所","新同德美學有限公司","90479616"],
+  ["台中向上","向上診所","美加向上生醫股份有限公司","60212529"],
+  ["台中向上","向上診所","美加向上生醫股份有限公司向上營業所","72457317"],
+  ["台中向上","向上診所","大益新美學有限公司","91095336"],
+  ["台中崇德","北屯診所","福星新美學有限公司","83790965"],
+  ["高雄巨蛋","巨蛋診所","明誠新美學有限公司","83238108"],
+  ["高雄巨蛋","巨蛋診所","美加健康美醫診所(巨蛋)","82710388"],
+  ["高雄巨蛋","巨蛋診所","美加博愛生醫股份有限公司","59112109"],
+  ["新竹光明","竹北診所","明漾美學有限公司","90106412"],
+  ["好的行銷","長齡生醫","長齡生醫股份有限公司","96769177"],
+  ["好的行銷、美加小總部","康博健康生活","康博健康生活股份有限公司","83276051"]
+];
+const OUR_COMPANIES=COMPANIES.map(c=>c[2]), coInfo=x=>COMPANIES.find(c=>c[2]===x);
+const OWN_UNITS=["泰晶殿","數位部","公共事務部","HC"], ownCompany=()=>OWN_UNITS.includes(U.unit);   // 這些單位不列清單，自己填；只記住自己單位填過的
+const usedCompanies=()=>[U.company,...(getLS("unit-companies",{})[U.unit]||[])].filter(x=>x&&FULL_NAME.test(x));
+// 還沒打字時：有對應分院的單位只列自己分院的公司，其他單位列全部
+const myCompanies=()=>{ if(ownCompany()) return [...new Set(usedCompanies())]; const mine=COMPANIES.filter(c=>c[0].split("、").includes(U.unit)).map(c=>c[2]); return mine.length?mine:[...new Set([...usedCompanies(),...OUR_COMPANIES])]; };
+const uKeep=()=>{ store("stamp-draft",U); uFill(); };
+askFlow("viewU",{data:()=>U,save:()=>store("stamp-draft",U),started:()=>has(U.company)||has(U.use),after:"看一下右邊，沒問題就下載，給單位主管核章後送會計用印。",
+  fresh:()=>{ if(has(U.use)) saveRecent("stamp"); U=Object.assign(U_NEW(),{unit:U.unit,signer:U.signer}); uKeep(); },
+  steps:()=>[
+    {k:"unit",label:"單位",skip:true,q:"你是哪個單位？",sub:"只問這一次，之後會記得。",opts:unitOpts,type:"text",ph:"清單沒有的話，打在這裡",get:()=>U.unit,set:x=>{ U.unit=x; setUnit(x); uKeep(); }},
+    {k:"company",label:"我方公司",q:"要蓋我們哪一家公司的章？",sub:ownCompany()?"照文件上我們這邊的公司全名填，不是對方廠商。填過一次，下次點一下就好。":"看文件上我們這邊寫哪一家，就點哪一家。不是對方廠商。",own:ownCompany(),find:()=>[...new Set([...usedCompanies(),...(ownCompany()?[]:OUR_COMPANIES)])],first:myCompanies,info:x=>{ const c=coInfo(x); return c?c[1]+"　統編 "+c[3]:""; },type:"text",ph:ownCompany()?"公司全名":"找其他公司：打名稱、分院或統編",get:()=>U.company,set:x=>{ U.company=x; uKeep(); }},
+    {k:"use",label:"用途",q:"文件要做什麼用？",sub:"對方廠商的名字寫在這裡。",type:"area",ph:"例：與○○公司簽活動合作合約",get:()=>U.use,set:x=>{ U.use=x; uKeep(); }},
+    {k:"items",label:"文件",q:"是什麼文件？",sub:"可以點好幾個。",multi:true,opts:()=>U_ITEMS.flat().map(v=>({v})),get:()=>U.items,text:()=>U.items.join("、"),set:x=>{ U.items=x; uKeep(); }},
+    {k:"other",label:"其他文件",show:()=>U.items.includes("其他"),q:"其他是什麼文件？",type:"text",get:()=>U.itemOther,set:x=>{ U.itemOther=x; uKeep(); }},
+    {k:"kinds",label:"章別",q:"要蓋哪些章？",sub:"可以點好幾個。",multi:true,opts:()=>U_KINDS.flat().map(v=>({v})),get:()=>U.kinds,text:()=>U.kinds.join("、"),set:x=>{ U.kinds=x; uKeep(); }},
+    {k:"plan",label:"計畫屬性",q:"屬於哪一種？",sub:"可以點好幾個。",multi:true,free:true,freeText:"都不是",opts:()=>U_PLAN.map(v=>({v})),get:()=>U.plan,text:()=>U.plan.join("、"),set:x=>{ U.plan=x; uKeep(); }},
+    {k:"copies",label:"份數",q:"要幾份？",opts:()=>["1 份","一式 2 份","一式 3 份"].map(v=>({v})),type:"text",ph:"其他份數",get:()=>U.copies,set:x=>{ U.copies=x; uKeep(); }},
+    {k:"name",label:"申請人",skip:true,free:true,freeText:"留空，印出來再簽",q:"你的名字？",sub:"只問這一次，之後會記得。",type:"text",ph:"姓名",get:()=>U.signer,set:x=>{ U.signer=x; setName(x); uKeep(); }}
+  ]});if(HQ) document.querySelectorAll('#viewM details.card').forEach(d=>d.open=true);   // 承辦人：凱惠、LINE 直接打開
+if(has(S.act)&&!signed) autoWrite();   // 舊草稿的自動文字換成新寫法（自己改過的不動）
 </script>
 </body>
 </html>
