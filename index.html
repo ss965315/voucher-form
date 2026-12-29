@@ -255,7 +255,7 @@ details.opt .in{display:flex;flex-direction:column;gap:18px;padding:6px 0 26px}
 
 @media (max-width:1240px){main.wiz{grid-template-columns:minmax(0,1fr)}.wiz .paperwrap{position:static;height:auto;overflow-x:auto}.wiz .paper{min-width:640px}.sendcheck{position:static}.wiz .col{padding-bottom:36px}.done{display:block}.sendcheck .primary{display:none}main.home{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){#exTag{display:none}}
-@media (max-width:820px){
+@media (max-width:900px){
   body{padding-left:0;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   .side{position:static;width:auto;padding:max(12px,env(safe-area-inset-top,0px)) 16px 12px;gap:8px;overflow:visible}
   .side .brand{flex-direction:row;align-items:center;gap:12px;padding:0}.brand .logo{width:116px}
@@ -318,7 +318,7 @@ main.wiz.asking .col{max-width:820px;min-height:100vh;padding-top:9vh}
 .fin .again{margin-top:18px}
 .adv{margin-top:26px}.adv>summary{cursor:pointer;color:var(--muted);font-size:15px;padding:8px 0}
 .adv .card:first-of-type{padding-top:14px}
-@media (max-width:820px){main.wiz.asking .col{padding-top:26px;min-height:0}.q h2{font-size:26px}.q .sub{font-size:16px;margin-bottom:18px}.q .big{font-size:18px}.q .opts{grid-template-columns:1fr 1fr;gap:10px}.q .opts.pics{grid-template-columns:1fr}.q .opts button{padding:16px 8px;font-size:17px}.q .nav .primary,.q .nav .alt{flex:1;padding:16px 12px}.q .nav .quiet{margin:0 auto}}
+@media (max-width:900px){main.wiz.asking .col{padding-top:26px;min-height:0}.q h2{font-size:26px}.q .sub{font-size:16px;margin-bottom:18px}.q .big{font-size:18px}.q .opts{grid-template-columns:1fr 1fr;gap:10px}.q .opts.pics{grid-template-columns:1fr}.q .opts button{padding:16px 8px;font-size:17px}.q .nav .primary,.q .nav .alt{flex:1;padding:16px 12px}.q .nav .quiet{margin:0 auto}}
 /* ===== 白色側欄 ===== */
 .side{color:var(--ink);border-right:1px solid var(--line)}
 .side .brand{color:var(--ink)}.brand h1,.sidefoot{color:var(--muted)}
@@ -326,7 +326,7 @@ main.wiz.asking .col{max-width:820px;min-height:100vh;padding-top:9vh}
 .tabs a[aria-current="page"],.tabs a[aria-current="page"]:hover{background:var(--seal-soft);color:var(--seal)}
 .tabs a:focus-visible,.side button:focus-visible{outline-color:var(--seal)}
 #loadSignedBtn{border-color:var(--seal);color:var(--seal)}
-@media (max-width:820px){.side{border-right:0;border-bottom:1px solid var(--line)}.tabs{border-top:1px solid var(--line)}}
+@media (max-width:900px){.side{border-right:0;border-bottom:1px solid var(--line)}.tabs{border-top:1px solid var(--line)}}
 /* ===== 固定亮色 ===== */
 :root{color-scheme:light}
 .start{background:var(--seal-soft);color:var(--ink)}
@@ -338,9 +338,68 @@ main.wiz.asking .col{max-width:820px;min-height:100vh;padding-top:9vh}
 .wiz .paperwrap{background:#f5f1f2}
 .q .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.q .pair span{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
 .q .rules{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}.q .rules strong{font-size:17px}.q .rules p{white-space:pre-line;font-size:16px;line-height:1.8;margin:8px 0}.q .rules small{color:var(--muted);font-size:14px}
-@media (max-width:820px){.q .pair{grid-template-columns:1fr}}
+@media (max-width:900px){.q .pair{grid-template-columns:1fr}}
 .q .pair.stack{grid-template-columns:1fr;gap:26px}.q .pair .opts{margin-bottom:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.q .pair .opts button{padding:16px 10px}
 .q .opts[hidden]{display:none}
+/* 首頁：寬螢幕置中、跟著放大，不擠在左邊 */
+main.home{margin-inline:auto}
+.find{justify-content:center}.find .go{margin-top:14px}
+@media (min-width:1500px){
+  main.home{max-width:min(1640px,82vw);min-height:100vh;align-content:center;gap:28px;padding-block:48px}
+  .start{padding:64px 56px 52px}.start h2{font-size:46px;margin-bottom:34px}
+  .start .go input,.start .go button{font-size:22px}.start .go input{padding:22px 24px}.start .go button{padding:0 40px}
+  .start p,.start a{font-size:18px}
+  .find{padding:44px 40px}.find h2{font-size:30px}.find p{font-size:18px}.find input,.find button{font-size:19px;padding:17px 20px}
+  .picks{gap:28px}.pick{padding:32px 36px;column-gap:22px}.pick svg{width:40px;height:40px}.pick strong{font-size:23px}.pick span{font-size:17px}
+  #recent h3{font-size:21px}.recent strong{font-size:18px}.recent small,.home>.hint{font-size:16px}
+}
+/* ===== 電腦、平板、手機 ===== */
+/* 申請書固定用 A4 的排版寬度，再依畫面縮放（--pz 由程式算），下載 PDF 時還原 */
+.wiz .paper{width:700px;min-width:700px;max-width:none;zoom:var(--pz,1)}
+.wiz .paper.capturing{zoom:1}
+.wiz .paperwrap{overflow:hidden}
+.q .nav .quiet{min-height:44px;padding-inline:12px}
+.fin .again{min-height:46px;padding-inline:20px;font-size:16px}
+@media (min-width:1241px){
+  main.wiz:not(.asking){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+  .wiz:not(.asking) .col{max-width:900px;margin:0 0 0 auto}
+  .wiz:not(.asking) .paperwrap{position:static;height:auto;min-height:100vh;padding:40px 40px 56px}
+  .wiz:not(.asking) .paper,.wiz .signedPrev{margin:0 auto 0 0}
+}
+@media (min-width:1500px){
+  main.wiz.asking .col{max-width:1040px}
+  .q .prog{height:8px}.q .no{font-size:18px}.q h2{font-size:44px}.q .sub{font-size:21px;margin-bottom:32px}
+  .q .big{font-size:25px;padding:22px 24px}.q .opts{gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .q .opts button{font-size:23px;padding:26px 18px}.q .opts button small{font-size:17px}.q .opts button img{height:150px}
+  .q .pair span{font-size:20px}.q .pair .opts{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.q .pair .opts button{padding:20px 12px}
+  .q .nav .primary{font-size:23px;padding:20px 52px}.q .nav .alt{font-size:20px;padding:20px 30px}.q .nav .quiet{font-size:18px}
+  .q .rules strong{font-size:20px}.q .rules p{font-size:19px}.q .rules small{font-size:16px}
+  .wiz:not(.asking) .col{padding:56px 56px 80px}
+  .fin h2{font-size:40px}.fin>p{font-size:20px}.fin .dlbig{font-size:26px;padding:24px}
+  .fin li button{font-size:20px;padding:17px 4px}.fin li button i{font-size:18px}.fin .note{font-size:18px}
+  .tabs a{font-size:17px}
+}
+@media (min-width:901px) and (max-width:1240px){
+  main.home{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .start{padding:34px 28px 30px}.start h2{font-size:28px}.find{padding:26px 22px}
+}
+@media (max-width:1240px){.wiz .col{max-width:760px}.wiz:not(.asking) .paperwrap{padding:28px max(20px,calc((100% - 760px)/2)) 48px}.wiz .paper{margin:0 auto}}
+@media (min-width:600px) and (max-width:900px){
+  main{padding:32px 28px 48px}.side{padding-inline:28px}
+  .start{padding:36px 32px 32px}.start h2{font-size:32px}.start .go{flex-direction:row}.start .go button{padding:0 30px}
+  .find{padding:28px 32px}.picks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .side #loadSignedBtn{width:auto;align-self:flex-start}
+  main.wiz.asking .col{padding:48px 40px 40px}.wiz:not(.asking) .col{padding:36px 40px 36px}
+  .q h2{font-size:34px}.q .sub{font-size:18px}.q .big{font-size:21px}
+  .q .opts{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.q .opts.pics{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .q .opts button{font-size:20px;padding:22px 12px}.q .nav .primary,.q .nav .alt{flex:none;padding:18px 38px}.q .nav .quiet{margin:0 0 0 auto}
+  .tabs a{font-size:14px;padding:9px 0}
+}
+@media (max-width:900px){
+  .wiz button:not(.opts button),.wiz .card input:not([type=radio],[type=checkbox]),.wiz .card select{min-height:44px}
+  .adv>summary{padding:14px 0}
+}
+@media (max-width:599px){.wiz:not(.asking) .paperwrap{padding:18px 12px 28px}.fin li button{grid-template-columns:4.6em minmax(0,1fr) auto;font-size:16px}}
 </style>
 </head>
 <body>
@@ -2337,7 +2396,7 @@ function askFlow(viewId, o){
     if(editing||i>0) nav.append(Object.assign(h("button",{type:"button",class:"quiet"},editing?"不改了":"上一題"),{onclick:()=>{ if(editing){ editing=false; put("done"); } else put(a[i-1].k); }}));
     inp?.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.isComposing&&(s.type!=="area"||(s.ai&&!s.aiFirst))){ e.preventDefault(); ok(); } });
     out.push(msg,nav); if(s.foot) out.push(s.foot(pair)); if(s.ai) out.push($(s.ai+"Stop"),$(s.ai+"Out"));
-    setTimeout(()=>{ if(inp&&!v.hidden&&(!s.opts||matchMedia("(min-width:821px)").matches)) inp.focus({preventScroll:true}); },30);
+    setTimeout(()=>{ if(inp&&!v.hidden&&(!s.opts||matchMedia("(min-width:901px)").matches)) inp.focus({preventScroll:true}); },30);
     return out;
   }
   function draw(force){
@@ -2370,7 +2429,7 @@ function readBrief(b){
   if(q) S.qty=q[1].replace(/,/g,""); if(d&&isoOk(d)) S.deadlines=[d];
   S.act=name; S.subject=S.khName=S.purpose=""; mFill(); autoWrite(); toast("AI 忙線中，已先幫你抓到看得懂的，接著點就好"); return true;
 }
-askFlow("viewM",{ai:"ai",busy:"AI 現在忙線。只留活動名稱，按「下一題」用點的也很快。",onBusy:readBrief,onAI:()=>{ S.act=""; S.auto={}; mSave(); mFill(); },data:()=>S,save:mSave,started:()=>has(S.subject),after:"看一下右邊，沒問題就下載，給主管簽名後傳給承辦人。",note:()=>aiNote("aiOut"),
+askFlow("viewM",{ai:"ai",busy:"AI 現在忙線。只留活動名稱，按「下一題」用點的也很快。",onBusy:readBrief,onAI:()=>{ S.act=""; S.auto={}; mSave(); mFill(); },data:()=>S,save:mSave,started:()=>has(S.subject),after:"核對一下申請書，沒問題就下載，給主管簽名後傳給承辦人。",note:()=>aiNote("aiOut"),
   fresh:()=>{ if(has(S.subject)) saveRecent("meijia"); if(signed) $("mSignedClear").click(); $("aiOut").textContent=""; S=Object.assign(M_NEW(),{brand:S.brand,unit:S.unit,applicant:S.applicant}); mSave(); mFill(); },
   steps:()=>[
     {k:"ask",label:"活動",q:"這次是什麼活動？",sub:"打活動名稱就好。想一次講完也可以，讓 AI 全部幫你填。",type:"area",ph:"例：美加X高爾夫嘉年華",ai:"ai",aiText:"AI 全部幫我填",get:()=>S.act||S.subject.replace(/_申請開卷$/,""),set:x=>{ x=x.replace(/\s*\n\s*/g," "); if(!S.act){ if(x===S.subject.replace(/_申請開卷$/,"")) return; S.subject=S.khName=S.purpose=""; } fireField("act",x); }},
@@ -2398,7 +2457,7 @@ askFlow("viewM",{ai:"ai",busy:"AI 現在忙線。只留活動名稱，按「下�
   ]});
 
 const gKeep=()=>{ store("memo-draft",G); gFill(); };
-askFlow("viewG",{ai:"gAi",busy:"AI 現在忙線，請等一分鐘再按一次，或按「我自己寫」。",afterAI:"type",data:()=>G,save:()=>store("memo-draft",G),started:()=>has(G.subject),after:"看一下右邊，金額和日期沒問題就下載，給主管簽名。",note:()=>aiNote("gAiOut"),
+askFlow("viewG",{ai:"gAi",busy:"AI 現在忙線，請等一分鐘再按一次，或按「我自己寫」。",afterAI:"type",data:()=>G,save:()=>store("memo-draft",G),started:()=>has(G.subject),after:"核對一下簽呈，金額和日期沒問題就下載，給主管簽名。",note:()=>aiNote("gAiOut"),
   fresh:()=>{ if(has(G.subject)) saveRecent("memo"); $("gAiOut").textContent=""; G=Object.assign(G_NEW(),{type:G.type,signer:G.signer,no:nextNo()}); gKeep(); },
   steps:()=>[
     {k:"ask",q:"你想申請什麼？",sub:"用平常講話的方式打就好，AI 會寫成正式簽呈。",type:"area",ph:"例：1月要在向上店辦會員感謝茶會，預計30人，餐點費用約2萬元",ai:"gAi",aiFirst:true,aiText:"AI 幫我寫",get:()=>"",set:()=>{},self:x=>{ G.self=true; if(x&&!G.subject) G.subject=x; gKeep(); }},
@@ -2437,7 +2496,7 @@ const usedCompanies=()=>[U.company,...(getLS("unit-companies",{})[U.unit]||[])].
 // 還沒打字時：有對應分院的單位只列自己分院的公司，其他單位列全部
 const myCompanies=()=>{ if(ownCompany()) return [...new Set(usedCompanies())]; const mine=COMPANIES.filter(c=>c[0].split("、").includes(U.unit)).map(c=>c[2]); return mine.length?mine:[...new Set([...usedCompanies(),...OUR_COMPANIES])]; };
 const uKeep=()=>{ store("stamp-draft",U); uFill(); };
-askFlow("viewU",{data:()=>U,save:()=>store("stamp-draft",U),started:()=>has(U.company)||has(U.use),after:"看一下右邊，沒問題就下載，給單位主管核章後送會計用印。",
+askFlow("viewU",{data:()=>U,save:()=>store("stamp-draft",U),started:()=>has(U.company)||has(U.use),after:"核對一下申請單，沒問題就下載，給單位主管核章後送會計用印。",
   fresh:()=>{ if(has(U.use)) saveRecent("stamp"); U=Object.assign(U_NEW(),{unit:U.unit,signer:U.signer}); uKeep(); },
   steps:()=>[
     {k:"unit",label:"單位",skip:true,q:"你是哪個單位？",sub:"只問這一次，之後會記得。",opts:unitOpts,type:"text",ph:"清單沒有的話，打在這裡",get:()=>U.unit,set:x=>{ U.unit=x; setUnit(x); uKeep(); }},
@@ -2451,6 +2510,9 @@ askFlow("viewU",{data:()=>U,save:()=>store("stamp-draft",U),started:()=>has(U.co
     {k:"name",label:"申請人",skip:true,free:true,freeText:"留空，印出來再簽",q:"你的名字？",sub:"只問這一次，之後會記得。",type:"text",ph:"姓名",get:()=>U.signer,set:x=>{ U.signer=x; setName(x); uKeep(); }}
   ]});if(HQ) document.querySelectorAll('#viewM details.card').forEach(d=>d.open=true);   // 承辦人：凱惠、LINE 直接打開
 if(has(S.act)&&!signed) autoWrite();   // 舊草稿的自動文字換成新寫法（自己改過的不動）
+// 申請書預覽依畫面寬度縮放：電腦放大、手機縮到看得到整張
+{ const fit=new ResizeObserver(es=>es.forEach(({target:w,contentRect:r})=>{ if(r.width>40) w.style.setProperty("--pz",Math.min(1.25,r.width/700).toFixed(3)); }));
+  document.querySelectorAll(".wiz .paperwrap,main .paperwrap").forEach(w=>fit.observe(w)); }
 </script>
 </body>
 </html>
