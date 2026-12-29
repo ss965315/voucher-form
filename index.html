@@ -400,6 +400,10 @@ main.home{margin-inline:auto}
   .adv>summary{padding:14px 0}
 }
 @media (max-width:599px){.wiz:not(.asking) .paperwrap{padding:18px 12px 28px}.fin li button{grid-template-columns:4.6em minmax(0,1fr) auto;font-size:16px}}
+.past{margin-top:44px;border-top:1px solid var(--line);padding-top:22px}.past h3{font-size:18px;margin:0 0 6px}.past ul{list-style:none;margin:0;padding:0}
+.past li button{width:100%;display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 4px;font-size:17px}.past li b{font-weight:500;overflow-wrap:anywhere}.past small{color:var(--muted);font-size:14px}.past li button:hover{background:var(--seal-soft)}
+.past .more{margin-top:14px}.past .more[hidden]{display:none}
+@media (max-width:599px){.recent li{flex-wrap:wrap}.recent li div{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -450,7 +454,7 @@ main.home{margin-inline:auto}
     <a class="pick" href="#dc" id="pickD"><strong>康博 事業處簽呈</strong><span></span></a>
     <a class="pick" href="#meijia" id="pickL"><strong>載入已簽 PDF</strong><span>補填凱惠設定和 LINE 通知</span></a>
   </nav>
-  <section id="recent" hidden><h3>最近做過的</h3><ul class="recent" id="recentList"></ul></section>
+  <section id="recent" hidden><h3>申請過的</h3><ul class="recent" id="recentList"></ul></section>
   <p class="hint">填寫內容只存在這台電腦的瀏覽器，換電腦不會跟著過去。</p>
 </main>
 <!-- ================= 美加 ================= --><main id="viewM">
@@ -2113,7 +2117,7 @@ $("pdfBtn").onclick=async()=>{
     if(signed && signed.form===view()){ await exportSigned(); return; }   // 已載入簽核檔：下載保留主管簽名的版本
     const pdf = await makePdfBlob();
     await saveFile(baseName()+".pdf", pdf);
-    saveRecent();
+    saveRecent(view(),true);
     autoNotify(pdf).catch(e=>console.warn("notify", e));
   }catch(e){
     if(e && e.code==="declined") toast("已取消下載");
@@ -2273,27 +2277,43 @@ G_RADIO.push("kind"); gFill(); mFill();
 // ===== 最近做過的：下載 PDF 時記在這台電腦，可以再用一次，不用重填 =====
 const RECENT={meijia:["貴賓券申請書",()=>S,x=>x.subject],memo:["簽呈",()=>G,x=>x.subject],stamp:["用印申請單",()=>U,x=>x.use]};
 const getLS=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } };
-function saveRecent(f=view()){
+// 每張各記一筆（rid 認同一張）；dl＝已經下載過 PDF
+const newRid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function saveRecent(f=view(), dl=false){
   const r=RECENT[f]; if(!r) return;
-  const data=structuredClone(r[1]()), title=String(r[2](data)||"未命名").replace(/_申請開卷$/,"");
-  store("recent-forms",[{f,title,at:iso(new Date()),data},...getLS("recent-forms",[]).filter(x=>!(x.f===f&&x.title===title))].slice(0,12)); drawRecent();
+  const live=r[1](); if(!live.rid) live.rid=newRid();
+  const data=structuredClone(live), all=getLS("recent-forms",[]), was=all.find(x=>x.data.rid===data.rid), title=String(r[2](data)||"未命名").replace(/_申請開卷$/,"");
+  const item={f,title,at:dl?iso(new Date()):was?was.at:[data.date||"9",iso(new Date())].sort()[0],dl:dl||(was?was.dl:false),data};
+  store("recent-forms",was&&!dl?all.map(x=>x===was?item:x):[item,...all.filter(x=>x!==was)].slice(0,50)); drawRecent();
   if(f==="stamp"&&has(data.unit)&&has(data.company)){ const m=getLS("unit-companies",{}); m[data.unit]=[data.company,...(m[data.unit]||[]).filter(x=>x!==data.company)].slice(0,8); store("unit-companies",m); }   // 每個單位各自記住用過的公司
 }
 function nextNo(){ const d=iso(new Date()).replace(/-/g,""); const n=getLS("recent-forms",[]).filter(x=>x.f==="memo").map(x=>String(x.data.no||"").match(new RegExp("^"+d+"_(\\d+)$"))).filter(Boolean).map(m=>+m[1]); return d+"_"+String(Math.max(0,...n)+1).padStart(3,"0"); }
 function reuse(x){
-  const d=structuredClone(x.data), now=iso(new Date());
+  const d=structuredClone(x.data), now=iso(new Date()); delete d.rid; d.step="done";
   if(x.f==="meijia"){ if(signed) $("mSignedClear").click();
     S=Object.assign(M_NEW(),d,{date:now,khSerial:"",gmPass:"",gmType:"",deadlines:(d.deadlines||[]).filter(v=>v>=now)}); if(!S.deadlines.length) S.deadlines=[""]; mSave(); mFill(); }
   else if(x.f==="memo"){ G=Object.assign(G_NEW(),d,{no:nextNo(),due:""}); store("memo-draft",G); gFill(); }
   else { U=Object.assign(U_NEW(),d,{date:now}); store("stamp-draft",U); uFill(); }
   location.hash="#"+x.f; toast("已帶入上次內容，日期、期限和券號請再確認");
 }
+// 打開原本那張：內容、日期都不動
+function openRecent(x){
+  if(!x.data.rid){ const all=getLS("recent-forms",[]), y=all.find(z=>z.f===x.f&&z.title===x.title&&z.at===x.at); x.data.rid=newRid(); if(y){ y.data.rid=x.data.rid; store("recent-forms",all); drawRecent(); } }
+  const cur=RECENT[x.f][1](); if(has(RECENT[x.f][2](cur))&&cur.rid!==x.data.rid) saveRecent(x.f);   // 正在填的先收好
+  const d=structuredClone(x.data);
+  if(x.f==="meijia"){ if(signed) $("mSignedClear").click(); S=Object.assign(M_NEW(),d); mSave(); mFill(); }
+  else if(x.f==="memo"){ G=Object.assign(G_NEW(),d); gKeep(); }
+  else { U=Object.assign(U_NEW(),d); uKeep(); }
+  if(location.hash==="#"+x.f) window.dispatchEvent(new Event("hashchange")); else location.hash="#"+x.f;
+}
+const recentState=x=>x.dl?"已下載":x.data.step&&x.data.step!=="done"?"還沒填完":"";
+const recentInfo=x=>[x.at.replace(/-/g,"/"),x.data.unit,recentState(x)].filter(has).join("　");
 function drawRecent(){
   const all=getLS("recent-forms",[]); $("recent").hidden=!all.length;
   $("recentList").replaceChildren(...all.map(x=>{
-    const go=h("button",{type:"button"},"再用一次"), del=h("button",{type:"button","aria-label":"刪除 "+x.title},"刪除");
-    go.onclick=()=>reuse(x); del.onclick=()=>{ store("recent-forms",all.filter(y=>y!==x)); drawRecent(); };
-    return h("li",null,h("div",null,h("strong",null,x.title),h("small",null,RECENT[x.f][0]+"　"+x.at.replace(/-/g,"/"))),go,del); }));
+    const see=h("button",{type:"button","aria-label":"打開 "+x.title},"打開"), go=h("button",{type:"button","aria-label":"照這張再開一張新的 "+x.title},"再用一次"), del=h("button",{type:"button","aria-label":"刪除 "+x.title},"刪除");
+    see.onclick=()=>openRecent(x); go.onclick=()=>reuse(x); del.onclick=()=>{ store("recent-forms",all.filter(y=>y!==x)); drawRecent(); };
+    return h("li",null,h("div",null,h("strong",null,x.title),h("small",null,RECENT[x.f][0]+"　"+recentInfo(x))),see,go,del); }));
 }
 // 單位、姓名填過一次，其他表單自動帶入（只填空白欄位）
 function rememberMe(e){ const k={unitSel:"unit",unitOther:"unit",u_unit:"unit",applicant:"name",g_signer:"name",u_signer:"name"}[e.target.id], v=String(e.target.value||"").trim();
@@ -2341,7 +2361,7 @@ function askFlow(viewId, o){
   const v=$(viewId), col=v.querySelector(".col"), box=h("div",{class:"q"}), adv=h("details",{class:"adv"},h("summary",null,"要改其他細項，點這裡"));
   [...col.children].forEach(c=>{ if(!c.matches("details.card,.done")) adv.append(c); });
   col.prepend(box); const firstCard=col.querySelector(":scope>details.card"); firstCard?firstCard.before(adv):col.append(adv);
-  let drawn=null, data=null, editing=false, err="";
+  let drawn=null, data=null, editing=false, err="", startK="";
   const stash=h("div",{hidden:""}); col.append(stash); const park=()=>{ if(o.ai) stash.append($(o.ai+"Stop"),$(o.ai+"Out")); };
   const steps=()=>o.steps().filter(s=>!s.show||s.show());
   const first=()=>(steps().find(s=>!(s.skip&&has(s.get())))||steps()[0]).k;
@@ -2349,11 +2369,15 @@ function askFlow(viewId, o){
   const put=k=>{ o.data().step=k; o.save(); draw(true); scrollTo(0,0); };
   const next=k=>{ if(editing){ const f=steps().find(x=>x.after===k&&!has(x.get())); if(f) return put(f.k); editing=false; return put("done"); }
     const a=steps(); let i=a.findIndex(s=>s.k===k)+1; while(i<a.length&&a[i].skip&&has(a[i].get())) i++; put(i<a.length?a[i].k:"done"); };
+  // 上一張已經填完：再點開就是新的一張，舊的收在「申請過的」
+  const startNew=()=>{ o.fresh(); editing=false; drawn=null; put(startK=first()); };
+  const finished=()=>o.started()&&cur()==="done"&&!o.steps().some(s=>(!s.show||s.show())&&s.label&&!s.free&&!has(s.get()))&&!(signed&&"#"+signed.form===o.hash);
+  document.querySelectorAll(`.tabs a[href="${o.hash}"],.picks a[href="${o.hash}"]:not(#pickL)`).forEach(a=>a.addEventListener("click",()=>{ if(finished()) startNew(); }));
   function finish(){
     const a=o.steps().filter(s=>(!s.show||s.show())&&s.label), miss=a.filter(s=>!s.free&&!has(s.get()));
     const main=h("button",{class:"primary dlbig",type:"button"},miss.length?"還差 "+miss.length+" 項，繼續填":"下載 PDF");
     main.onclick=()=>{ if(miss.length){ editing=miss.length===1; put(miss[0].k); } else $("pdfBtn").click(); };
-    const again=h("button",{type:"button",class:"again"},"再開一張新的"); again.onclick=()=>{ o.fresh(); editing=false; drawn=null; put(steps().find(s=>!(s.skip&&has(s.get()))).k); };
+    const again=h("button",{type:"button",class:"again"},"再開一張新的"); again.onclick=startNew;
     const note=o.note?.();
     return h("div",{class:"fin"},h("h2",null,miss.length?"快好了":"填好了"),h("p",null,miss.length?"把紅字的補完就可以下載。":o.after),main,note?h("p",{class:"note"},note):null,
       h("ul",null,a.map(s=>{ const val=has(s.get())?(s.text?s.text():s.get()):(s.free?"留空":"還沒填"); const b=h("button",{type:"button",class:!s.free&&!has(s.get())?"miss":""},h("span",null,s.label),h("b",null,val),h("i",null,"改")); b.onclick=()=>{ editing=true; put(s.k); }; return h("li",null,b); })),again);
@@ -2395,7 +2419,10 @@ function askFlow(viewId, o){
     if(s.free) nav.append(Object.assign(h("button",{type:"button",class:"alt"},s.freeText||"先留空"),{onclick:()=>{ s.set(s.multi?[]:""); next(s.k); }}));
     if(editing||i>0) nav.append(Object.assign(h("button",{type:"button",class:"quiet"},editing?"不改了":"上一題"),{onclick:()=>{ if(editing){ editing=false; put("done"); } else put(a[i-1].k); }}));
     inp?.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.isComposing&&(s.type!=="area"||(s.ai&&!s.aiFirst))){ e.preventDefault(); ok(); } });
-    out.push(msg,nav); if(s.foot) out.push(s.foot(pair)); if(s.ai) out.push($(s.ai+"Stop"),$(s.ai+"Out"));
+    out.push(msg,nav);
+    const past=s.k===(startK||a[0].k)&&!editing?getLS("recent-forms",[]).filter(x=>"#"+x.f===o.hash):[];
+    if(past.length){ let n=5; const ul=h("ul"), more=h("button",{type:"button",class:"more"},"看更多"), list=()=>{ ul.replaceChildren(...past.slice(0,n).map(x=>{ const b=h("button",{type:"button"},h("b",null,x.title),h("small",null,recentInfo(x))); b.onclick=()=>openRecent(x); return h("li",null,b); })); more.hidden=past.length<=n; }; more.onclick=()=>{ n=50; list(); }; list(); out.push(h("section",{class:"past"},h("h3",null,"申請過的"),ul,more)); }
+    if(s.foot) out.push(s.foot(pair)); if(s.ai) out.push($(s.ai+"Stop"),$(s.ai+"Out"));
     setTimeout(()=>{ if(inp&&!v.hidden&&(!s.opts||matchMedia("(min-width:901px)").matches)) inp.focus({preventScroll:true}); },30);
     return out;
   }
@@ -2409,6 +2436,7 @@ function askFlow(viewId, o){
   if(o.ai) new MutationObserver(()=>{ if(/^AI (暫時無法|使用太頻繁)/.test($(o.ai+"Out").textContent)){ const b=$(o.ai+"Brief").value; $(o.ai+"Out").textContent=o.busy; if(o.onBusy?.(b)) put(o.steps()[1].k); return; }
     if($(o.ai+"Out").textContent.startsWith("已填入")&&cur()!=="done"){ editing=false; const a=o.steps().filter(s=>s.k!=="ask"&&(!s.show||s.show())&&!s.free&&!has(s.get())); o.onAI?.(); put(o.afterAI||(a.length?a[0].k:"done")); } }).observe($(o.ai+"Out"),{childList:true,characterData:true,subtree:true});
   window.addEventListener("hashchange",()=>draw(true)); draw(true);
+  if(!HQ&&o.started()){ startNew(); drawDraft(); } else startK=o.started()?"":cur();   // 門店每次打開都是乾淨的；承辦人網址可能正在補已簽 PDF，不動
 }
 const fireField=(id,val)=>{ const e=$(id); e.value=val; e.dispatchEvent(new Event("input",{bubbles:true})); e.dispatchEvent(new Event("change",{bubbles:true})); };
 const setName=n=>{ if(n) store("me-info",Object.assign(getLS("me-info",{}),{name:n})); }, setUnit=u=>{ if(u) store("me-info",Object.assign(getLS("me-info",{}),{unit:u})); };
@@ -2429,7 +2457,7 @@ function readBrief(b){
   if(q) S.qty=q[1].replace(/,/g,""); if(d&&isoOk(d)) S.deadlines=[d];
   S.act=name; S.subject=S.khName=S.purpose=""; mFill(); autoWrite(); toast("AI 忙線中，已先幫你抓到看得懂的，接著點就好"); return true;
 }
-askFlow("viewM",{ai:"ai",busy:"AI 現在忙線。只留活動名稱，按「下一題」用點的也很快。",onBusy:readBrief,onAI:()=>{ S.act=""; S.auto={}; mSave(); mFill(); },data:()=>S,save:mSave,started:()=>has(S.subject),after:"核對一下申請書，沒問題就下載，給主管簽名後傳給承辦人。",note:()=>aiNote("aiOut"),
+askFlow("viewM",{hash:"#meijia",ai:"ai",busy:"AI 現在忙線。只留活動名稱，按「下一題」用點的也很快。",onBusy:readBrief,onAI:()=>{ S.act=""; S.auto={}; mSave(); mFill(); },data:()=>S,save:mSave,started:()=>has(S.subject),after:"核對一下申請書，沒問題就下載，給主管簽名後傳給承辦人。",note:()=>aiNote("aiOut"),
   fresh:()=>{ if(has(S.subject)) saveRecent("meijia"); if(signed) $("mSignedClear").click(); $("aiOut").textContent=""; S=Object.assign(M_NEW(),{brand:S.brand,unit:S.unit,applicant:S.applicant}); mSave(); mFill(); },
   steps:()=>[
     {k:"ask",label:"活動",q:"這次是什麼活動？",sub:"打活動名稱就好。想一次講完也可以，讓 AI 全部幫你填。",type:"area",ph:"例：美加X高爾夫嘉年華",ai:"ai",aiText:"AI 全部幫我填",get:()=>S.act||S.subject.replace(/_申請開卷$/,""),set:x=>{ x=x.replace(/\s*\n\s*/g," "); if(!S.act){ if(x===S.subject.replace(/_申請開卷$/,"")) return; S.subject=S.khName=S.purpose=""; } fireField("act",x); }},
@@ -2457,7 +2485,7 @@ askFlow("viewM",{ai:"ai",busy:"AI 現在忙線。只留活動名稱，按「下�
   ]});
 
 const gKeep=()=>{ store("memo-draft",G); gFill(); };
-askFlow("viewG",{ai:"gAi",busy:"AI 現在忙線，請等一分鐘再按一次，或按「我自己寫」。",afterAI:"type",data:()=>G,save:()=>store("memo-draft",G),started:()=>has(G.subject),after:"核對一下簽呈，金額和日期沒問題就下載，給主管簽名。",note:()=>aiNote("gAiOut"),
+askFlow("viewG",{hash:"#memo",ai:"gAi",busy:"AI 現在忙線，請等一分鐘再按一次，或按「我自己寫」。",afterAI:"type",data:()=>G,save:()=>store("memo-draft",G),started:()=>has(G.subject),after:"核對一下簽呈，金額和日期沒問題就下載，給主管簽名。",note:()=>aiNote("gAiOut"),
   fresh:()=>{ if(has(G.subject)) saveRecent("memo"); $("gAiOut").textContent=""; G=Object.assign(G_NEW(),{type:G.type,signer:G.signer,no:nextNo()}); gKeep(); },
   steps:()=>[
     {k:"ask",q:"你想申請什麼？",sub:"用平常講話的方式打就好，AI 會寫成正式簽呈。",type:"area",ph:"例：1月要在向上店辦會員感謝茶會，預計30人，餐點費用約2萬元",ai:"gAi",aiFirst:true,aiText:"AI 幫我寫",get:()=>"",set:()=>{},self:x=>{ G.self=true; if(x&&!G.subject) G.subject=x; gKeep(); }},
@@ -2496,7 +2524,7 @@ const usedCompanies=()=>[U.company,...(getLS("unit-companies",{})[U.unit]||[])].
 // 還沒打字時：有對應分院的單位只列自己分院的公司，其他單位列全部
 const myCompanies=()=>{ if(ownCompany()) return [...new Set(usedCompanies())]; const mine=COMPANIES.filter(c=>c[0].split("、").includes(U.unit)).map(c=>c[2]); return mine.length?mine:[...new Set([...usedCompanies(),...OUR_COMPANIES])]; };
 const uKeep=()=>{ store("stamp-draft",U); uFill(); };
-askFlow("viewU",{data:()=>U,save:()=>store("stamp-draft",U),started:()=>has(U.company)||has(U.use),after:"核對一下申請單，沒問題就下載，給單位主管核章後送會計用印。",
+askFlow("viewU",{hash:"#stamp",data:()=>U,save:()=>store("stamp-draft",U),started:()=>has(U.company)||has(U.use),after:"核對一下申請單，沒問題就下載，給單位主管核章後送會計用印。",
   fresh:()=>{ if(has(U.use)) saveRecent("stamp"); U=Object.assign(U_NEW(),{unit:U.unit,signer:U.signer}); uKeep(); },
   steps:()=>[
     {k:"unit",label:"單位",skip:true,q:"你是哪個單位？",sub:"只問這一次，之後會記得。",opts:unitOpts,type:"text",ph:"清單沒有的話，打在這裡",get:()=>U.unit,set:x=>{ U.unit=x; setUnit(x); uKeep(); }},
