@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>貴賓券申請小幫手</title>
+<title>MG線上簽呈</title>
 <link rel="icon" type="image/png" href="logo-megaia-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap">
@@ -409,7 +409,7 @@ main.home{margin-inline:auto}
 <body>
 
 <aside class="side">
-  <a class="brand" href="#home"><img class="logo" src="logo-megaia.png" alt="美加醫美 MEGAIA"><h1>貴賓券申請小幫手</h1></a>
+  <a class="brand" href="#home"><img class="logo" src="logo-megaia.png" alt="美加醫美 MEGAIA"><h1>MG線上簽呈</h1></a>
   <nav class="tabs" aria-label="功能選單">
     <a href="#home" id="tabH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>首頁</a>
     <a href="#meijia" id="tabM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>貴賓券申請書</a>
@@ -1696,7 +1696,7 @@ async function makePdfBlob(){
     if(own){ pdf.setProperties({title:baseName()}); return pdf.output("blob"); }
     // 把填寫內容藏在 PDF 裡，主管簽完載回來時可以還原表單
     const payload = b64enc(JSON.stringify({v:1, form:view(), data: view()==="dc" ? D : S, pos}));
-    pdf.setProperties({title: baseName(), subject:"貴賓券申請小幫手", creator:"貴賓券申請小幫手", keywords: MARK+payload});
+    pdf.setProperties({title: baseName(), subject:"MG線上簽呈", creator:"MG線上簽呈", keywords: MARK+payload});
     pdf.setTextColor(255,255,255); pdf.setFontSize(1); pdf.text(MARK+payload, 1, ph-1);
     return pdf.output("blob");
   } finally { el.classList.remove("capturing"); }
